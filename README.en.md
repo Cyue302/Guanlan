@@ -2,7 +2,7 @@
 
 A personal multi-market charting, technical analysis and AI research application for macOS, Windows, iOS, Android and the Web. Mobile apps operate independently; a desktop backend is not required.
 
-[简体中文](README.md) · [User manual](docs/MANUAL.en.md) · [Download 1.0.0](https://github.com/Felix-Theodore-Zeng/Guanlan/releases/tag/v1.0.0) · [Build and deploy](docs/BUILD.md)
+[简体中文](README.md) · [User manual](docs/MANUAL.en.md) · [Download 1.0.0](https://github.com/Felix-Theodore-Zeng/Guanlan/releases/tag/v1.0.0) · [Build and deploy](docs/BUILD.md) · [iOS SideStore guide (中文)](docs/IOS-SIDESTORE.zh-CN.md)
 
 The current 1.0.0 desktop downloads include a fix for login status after TradingView verification. See the [validation record](docs/VALIDATION.md) for test scope.
 
