@@ -40,6 +40,15 @@ Free feeds do not guarantee real-time data or unlimited history. Missing data an
 
 Account storage uses Argon2id and AES-256-GCM, not a claimed implementation of post-quantum public-key protocols. An unlocked personal server can process decrypted account data. Read the manual's account and privacy section for details.
 
+## A Final Note
+
+Although I developed "Guanlan" to provide a free research terminal for those just entering the market, I strongly advise that if your investment capital exceeds 50,000 CNY (or 8,000 USD), you should opt for a paid subscription to a professional platform like TradingView.
+Such platforms are maintained by large organizations with the capacity to rapidly adapt to new market data processing methods, regulatory changes, and other updates.
+In contrast, open-source projects are often constrained by limited maintenance resources; they may suffer from delayed updates, and the stability of their data sources cannot be guaranteed.
+Under certain circumstances, this could lead to misjudgments in the market, resulting in financial losses.
+As the saying goes, the true cost of "free" things is often hidden elsewhere.
+For any open-source project you intend to use, do not rely on it unless you are personally prepared to contribute to its long-term maintenance.
+
 ## Development and license
 
 ```sh
