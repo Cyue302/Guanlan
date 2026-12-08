@@ -1,0 +1,26 @@
+[Unit]
+Description=Guanlan personal research terminal
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=guanlan
+Group=guanlan
+WorkingDirectory=/opt/guanlan/current
+EnvironmentFile=/etc/guanlan/guanlan.env
+ExecStart=/opt/guanlan/node/bin/node /opt/guanlan/current/server.mjs
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=20
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/guanlan
+UMask=0077
+MemoryMax=768M
+TasksMax=128
+
+[Install]
+WantedBy=multi-user.target

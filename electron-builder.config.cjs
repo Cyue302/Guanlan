@@ -1,0 +1,13 @@
+module.exports={
+  appId:'app.guanlan.research',productName:'Guanlan',electronVersion:'45.6.1',
+  directories:{app:'release/app',output:'dist',buildResources:'assets/desktop'},
+  files:['backend.mjs','account-worker.mjs','desktop/**','prototype/**','icon.png','LICENSE','WS-LICENSE.txt','THIRD-PARTY-LICENSES.txt','package.json','!node_modules/**'],asar:true,npmRebuild:false,
+  artifactName:'Guanlan-${version}-${os}-${arch}.${ext}',
+  mac:{category:'public.app-category.finance',target:[{target:'dmg',arch:['arm64','x64']},{target:'zip',arch:['arm64','x64']}],icon:'assets/desktop/icon.png',identity:'-',notarize:false},
+  dmg:{title:'Guanlan',contents:[{x:140,y:180},{x:420,y:180,type:'link',path:'/Applications'}]},
+  win:{target:[{target:'nsis',arch:['x64']},{target:'portable',arch:['x64']},{target:'zip',arch:['x64']}],icon:'assets/desktop/icon.png',signExecutable:false},
+  nsis:{oneClick:false,perMachine:false,allowToChangeInstallationDirectory:true,createDesktopShortcut:true,artifactName:'Guanlan-${version}-windows-${arch}-Setup.exe',deleteAppDataOnUninstall:false},
+  portable:{artifactName:'Guanlan-${version}-windows-${arch}-Portable.exe'},
+  afterPack:require('./build/macos-localization.cjs'),
+  publish:null
+};

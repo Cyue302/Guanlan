@@ -1,0 +1,8 @@
+html[data-account-locked] body>*:not(#account-gate){visibility:hidden!important;pointer-events:none!important}
+#account-gate{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;overflow:auto;background:#10161e;color:#e5eaf0;padding:24px;font:15px/1.6 system-ui}
+#account-gate[hidden]{display:none}
+.account-card{display:flex;flex-direction:column;gap:14px;width:min(440px,100%);background:#19222e;border:1px solid #394554;border-radius:12px;padding:28px;box-sizing:border-box}
+.account-card h1,.account-card p{margin:0}.account-card label{display:flex;flex-direction:column;gap:5px}.account-card [hidden]{display:none!important}
+.account-card input:not([type=checkbox]),.account-card select{font:16px/1.5 system-ui;background:#10161e;color:#fff;border:1px solid #536578;border-radius:5px;padding:10px;width:100%;box-sizing:border-box}
+.account-card button,#account-gate>button{background:#77dbc0;color:#102119;border:0;border-radius:5px;padding:11px;cursor:pointer}.account-card button:disabled{opacity:.5;cursor:default}
+.account-card pre{white-space:pre-wrap;overflow-wrap:anywhere;user-select:all}.account-card small{color:#b6c3d2}#account-error{color:#ffaaaa}

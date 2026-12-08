@@ -1,0 +1,3346 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-04",
+  "notes": [
+    "Chinese labels are editorial translations, not claimed to be official localization.",
+    "DM static registry contains 95 direct group registrations plus 11 spread-group registrations. Registration does not guarantee toolbar visibility.",
+    "coreAvailable means same type is present in official @luxalgo/vela@0.11.0 drawingTypes() and createDrawing() succeeds; rendering and data requirements need UI verification.",
+    "Missing DM types are not automatically Pro: their upstream/private origin and redistribution license are unverified. Do not arm missing keys."
+  ],
+  "dmSource": {
+    "entryUrl": "https://dmcharts.com/chart/",
+    "bundleUrl": "https://dmcharts.com/assets/main-DGG_ZyQN.js",
+    "localArtifact": "/tmp/tradingapp-public-assets/dmcharts-app.js",
+    "sha256": "f735dfed4616ae794f1a9d3e916b7dd7123c93cc5fd3ad1d7c4786dcb219ddfa",
+    "offsetUnit": "zero-based Unicode character index"
+  },
+  "coreSource": {
+    "package": "@luxalgo/vela",
+    "version": "0.11.0",
+    "publishedAt": "2026-12-02T15:59:33.627Z",
+    "gitHead": "c960d3f2e5e5e8786a1193a7aad3d30eace502ff",
+    "repository": "https://github.com/LuxAlgo/Vela",
+    "tarball": "https://registry.npmjs.org/@luxalgo/vela/-/vela-0.11.0.tgz",
+    "license": "Apache-2.0",
+    "noticeRequired": true,
+    "publicCatalogApi": "drawingTypes()",
+    "publicArmApi": "chart.drawings.setTool(type)",
+    "runtimeCount": 79
+  },
+  "counts": {
+    "dmDirect": 95,
+    "dmSpread": 11,
+    "dmTotal": 106,
+    "coreTotal": 79,
+    "dmExactCoreMatches": 76,
+    "dmMissingFromCore": 30,
+    "coreNotInDm": [
+      "fairvaluegap",
+      "orderblock",
+      "liquidity"
+    ]
+  },
+  "dmTools": [
+    {
+      "type": "trendline",
+      "label": "Trend Line",
+      "labelZh": "趋势线",
+      "group": "lines",
+      "groupZh": "线条",
+      "sourceOffset": 625722,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "trendline",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L283",
+      "status": "core-native"
+    },
+    {
+      "type": "hline",
+      "label": "Horizontal Line",
+      "labelZh": "水平线",
+      "group": "lines",
+      "groupZh": "线条",
+      "sourceOffset": 625865,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "hline",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L292",
+      "status": "core-native"
+    },
+    {
+      "type": "ray",
+      "label": "Ray",
+      "labelZh": "射线",
+      "group": "lines",
+      "groupZh": "线条",
+      "sourceOffset": 626212,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "ray",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L305",
+      "status": "core-native"
+    },
+    {
+      "type": "extendedline",
+      "label": "Extended Line",
+      "labelZh": "延长线",
+      "group": "lines",
+      "groupZh": "线条",
+      "sourceOffset": 626859,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "extendedline",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L326",
+      "status": "core-native"
+    },
+    {
+      "type": "vline",
+      "label": "Vertical Line",
+      "labelZh": "垂直线",
+      "group": "lines",
+      "groupZh": "线条",
+      "sourceOffset": 627009,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "vline",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L335",
+      "status": "core-native"
+    },
+    {
+      "type": "hray",
+      "label": "Horizontal Ray",
+      "labelZh": "水平射线",
+      "group": "lines",
+      "groupZh": "线条",
+      "sourceOffset": 627152,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "hray",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L344",
+      "status": "core-native"
+    },
+    {
+      "type": "crossline",
+      "label": "Cross Line",
+      "labelZh": "十字线",
+      "group": "lines",
+      "groupZh": "线条",
+      "sourceOffset": 627295,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "crossline",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L353",
+      "status": "core-native"
+    },
+    {
+      "type": "infoline",
+      "label": "Info Line",
+      "labelZh": "信息线",
+      "group": "lines",
+      "groupZh": "线条",
+      "sourceOffset": 627439,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "infoline",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L362",
+      "status": "core-native"
+    },
+    {
+      "type": "trendangle",
+      "label": "Trend Angle",
+      "labelZh": "趋势角",
+      "group": "lines",
+      "groupZh": "线条",
+      "sourceOffset": 627581,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "trendangle",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L371",
+      "status": "core-native"
+    },
+    {
+      "type": "box",
+      "label": "Rectangle",
+      "labelZh": "矩形",
+      "group": "shapes",
+      "groupZh": "形状",
+      "sourceOffset": 627726,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "box",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L380",
+      "status": "core-native"
+    },
+    {
+      "type": "text",
+      "label": "Text",
+      "labelZh": "文字",
+      "group": "annotations",
+      "groupZh": "文字与注释",
+      "sourceOffset": 627893,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "text",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L389",
+      "status": "core-native"
+    },
+    {
+      "type": "callout",
+      "label": "Callout",
+      "labelZh": "引线标注",
+      "group": "annotations",
+      "groupZh": "文字与注释",
+      "sourceOffset": 628155,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "callout",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L401",
+      "status": "core-native"
+    },
+    {
+      "type": "note",
+      "label": "Note",
+      "labelZh": "便笺",
+      "group": "annotations",
+      "groupZh": "文字与注释",
+      "sourceOffset": 628958,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "note",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L416",
+      "status": "core-native"
+    },
+    {
+      "type": "pricenote",
+      "label": "Price Note",
+      "labelZh": "价格便笺",
+      "group": "annotations",
+      "groupZh": "文字与注释",
+      "sourceOffset": 629132,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "pricenote",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L425",
+      "status": "core-native"
+    },
+    {
+      "type": "comment",
+      "label": "Comment",
+      "labelZh": "评论框",
+      "group": "annotations",
+      "groupZh": "文字与注释",
+      "sourceOffset": 629310,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "comment",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L434",
+      "status": "core-native"
+    },
+    {
+      "type": "pricelabel",
+      "label": "Price Label",
+      "labelZh": "价格标签",
+      "group": "annotations",
+      "groupZh": "文字与注释",
+      "sourceOffset": 629491,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "pricelabel",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L443",
+      "status": "core-native"
+    },
+    {
+      "type": "signpost",
+      "label": "Signpost",
+      "labelZh": "路标",
+      "group": "annotations",
+      "groupZh": "文字与注释",
+      "sourceOffset": 629671,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "signpost",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L452",
+      "status": "core-native"
+    },
+    {
+      "type": "parallelchannel",
+      "label": "Parallel Channel",
+      "labelZh": "平行通道",
+      "group": "channels",
+      "groupZh": "通道",
+      "sourceOffset": 630283,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "parallelchannel",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L469",
+      "status": "core-native"
+    },
+    {
+      "type": "disjointchannel",
+      "label": "Disjoint Channel",
+      "labelZh": "非平行通道",
+      "group": "channels",
+      "groupZh": "通道",
+      "sourceOffset": 630462,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "disjointchannel",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L478",
+      "status": "core-native"
+    },
+    {
+      "type": "flattopbottom",
+      "label": "Flat Top/Bottom",
+      "labelZh": "平顶或平底通道",
+      "group": "channels",
+      "groupZh": "通道",
+      "sourceOffset": 630739,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "flattopbottom",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L490",
+      "status": "core-native"
+    },
+    {
+      "type": "regressionchannel",
+      "label": "Linear Regression",
+      "labelZh": "线性回归通道",
+      "group": "channels",
+      "groupZh": "通道",
+      "sourceOffset": 631073,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "regressionchannel",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L502",
+      "status": "core-native"
+    },
+    {
+      "type": "pitchfork",
+      "label": "Pitchfork",
+      "labelZh": "安德鲁斯分叉线",
+      "group": "pitchforks",
+      "groupZh": "分叉线",
+      "sourceOffset": 631234,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "pitchfork",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L511",
+      "status": "core-native"
+    },
+    {
+      "type": "schiffpitchfork",
+      "label": "Schiff Pitchfork",
+      "labelZh": "Schiff分叉线",
+      "group": "pitchforks",
+      "groupZh": "分叉线",
+      "sourceOffset": 632092,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "schiffpitchfork",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L527",
+      "status": "core-native"
+    },
+    {
+      "type": "modifiedschiffpitchfork",
+      "label": "Modified Schiff Pitchfork",
+      "labelZh": "修正Schiff分叉线",
+      "group": "pitchforks",
+      "groupZh": "分叉线",
+      "sourceOffset": 632253,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "modifiedschiffpitchfork",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L536",
+      "status": "core-native"
+    },
+    {
+      "type": "insidepitchfork",
+      "label": "Inside Pitchfork",
+      "labelZh": "内部分叉线",
+      "group": "pitchforks",
+      "groupZh": "分叉线",
+      "sourceOffset": 632431,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "insidepitchfork",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L545",
+      "status": "core-native"
+    },
+    {
+      "type": "pitchfan",
+      "label": "Pitchfan",
+      "labelZh": "分叉扇形",
+      "group": "pitchforks",
+      "groupZh": "分叉线",
+      "sourceOffset": 632810,
+      "registration": "direct",
+      "coreAvailable": false,
+      "coreType": null,
+      "coreSourceUrl": null,
+      "status": "not-in-core-0.11.0"
+    },
+    {
+      "type": "arrow",
+      "label": "Arrow",
+      "labelZh": "箭头",
+      "group": "shapes",
+      "groupZh": "形状",
+      "sourceOffset": 633106,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "arrow",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L561",
+      "status": "core-native"
+    },
+    {
+      "type": "ellipse",
+      "label": "Ellipse",
+      "labelZh": "椭圆",
+      "group": "shapes",
+      "groupZh": "形状",
+      "sourceOffset": 633256,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "ellipse",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L570",
+      "status": "core-native"
+    },
+    {
+      "type": "triangle",
+      "label": "Triangle",
+      "labelZh": "三角形",
+      "group": "shapes",
+      "groupZh": "形状",
+      "sourceOffset": 633424,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "triangle",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L579",
+      "status": "core-native"
+    },
+    {
+      "type": "polyline",
+      "label": "Polyline",
+      "labelZh": "折线",
+      "group": "shapes",
+      "groupZh": "形状",
+      "sourceOffset": 633910,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "polyline",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L595",
+      "status": "core-native"
+    },
+    {
+      "type": "freehand",
+      "label": "Brush",
+      "labelZh": "画笔",
+      "group": "shapes",
+      "groupZh": "形状",
+      "sourceOffset": 634081,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "freehand",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L604",
+      "status": "core-native"
+    },
+    {
+      "type": "highlighter",
+      "label": "Highlighter",
+      "labelZh": "荧光笔",
+      "group": "shapes",
+      "groupZh": "形状",
+      "sourceOffset": 634248,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "highlighter",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L614",
+      "status": "core-native"
+    },
+    {
+      "type": "circle",
+      "label": "Circle",
+      "labelZh": "圆形",
+      "group": "shapes",
+      "groupZh": "形状",
+      "sourceOffset": 634815,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "circle",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L637",
+      "status": "core-native"
+    },
+    {
+      "type": "rotatedrect",
+      "label": "Rotated Rectangle",
+      "labelZh": "旋转矩形",
+      "group": "shapes",
+      "groupZh": "形状",
+      "sourceOffset": 634981,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "rotatedrect",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L646",
+      "status": "core-native"
+    },
+    {
+      "type": "path",
+      "label": "Path",
+      "labelZh": "路径",
+      "group": "shapes",
+      "groupZh": "形状",
+      "sourceOffset": 635163,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "path",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L655",
+      "status": "core-native"
+    },
+    {
+      "type": "arc",
+      "label": "Arc",
+      "labelZh": "圆弧",
+      "group": "shapes",
+      "groupZh": "形状",
+      "sourceOffset": 635297,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "arc",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L664",
+      "status": "core-native"
+    },
+    {
+      "type": "curve",
+      "label": "Curve",
+      "labelZh": "曲线",
+      "group": "shapes",
+      "groupZh": "形状",
+      "sourceOffset": 635458,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "curve",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L673",
+      "status": "core-native"
+    },
+    {
+      "type": "arrowmarkup",
+      "label": "Arrow Mark Up",
+      "labelZh": "向上箭头标记",
+      "group": "shapes",
+      "groupZh": "形状",
+      "sourceOffset": 635614,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "arrowmarkup",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L682",
+      "status": "core-native"
+    },
+    {
+      "type": "arrowmarkdown",
+      "label": "Arrow Mark Down",
+      "labelZh": "向下箭头标记",
+      "group": "shapes",
+      "groupZh": "形状",
+      "sourceOffset": 635764,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "arrowmarkdown",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L691",
+      "status": "core-native"
+    },
+    {
+      "type": "flagmark",
+      "label": "Flag",
+      "labelZh": "旗帜",
+      "group": "stamps",
+      "groupZh": "标记",
+      "sourceOffset": 636247,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "flagmark",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L706",
+      "status": "core-native"
+    },
+    {
+      "type": "iconstamp",
+      "label": "Icon",
+      "labelZh": "图标印章",
+      "group": "stamps",
+      "groupZh": "标记",
+      "sourceOffset": 636384,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "iconstamp",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L715",
+      "status": "core-native"
+    },
+    {
+      "type": "emoji",
+      "label": "Emoji",
+      "labelZh": "表情符号",
+      "group": "stamps",
+      "groupZh": "标记",
+      "sourceOffset": 636523,
+      "registration": "direct",
+      "coreAvailable": false,
+      "coreType": null,
+      "coreSourceUrl": null,
+      "status": "not-in-core-0.11.0"
+    },
+    {
+      "type": "icon",
+      "label": "Icon",
+      "labelZh": "图标",
+      "group": "stamps",
+      "groupZh": "标记",
+      "sourceOffset": 636675,
+      "registration": "direct",
+      "coreAvailable": false,
+      "coreType": null,
+      "coreSourceUrl": null,
+      "status": "not-in-core-0.11.0"
+    },
+    {
+      "type": "fibretracement",
+      "label": "Fib Retracement",
+      "labelZh": "斐波那契回撤",
+      "group": "fibonacci",
+      "groupZh": "斐波那契与江恩",
+      "sourceOffset": 637112,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "fibretracement",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L731",
+      "status": "core-native"
+    },
+    {
+      "type": "fibextension",
+      "label": "Fib Extension",
+      "labelZh": "斐波那契扩展",
+      "group": "fibonacci",
+      "groupZh": "斐波那契与江恩",
+      "sourceOffset": 637270,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "fibextension",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L740",
+      "status": "core-native"
+    },
+    {
+      "type": "fibextensiontrend",
+      "label": "Trend-Based Fib Extension",
+      "labelZh": "趋势斐波那契扩展",
+      "group": "fibonacci",
+      "groupZh": "斐波那契与江恩",
+      "sourceOffset": 637499,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "fibextensiontrend",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L752",
+      "status": "core-native"
+    },
+    {
+      "type": "fibfan",
+      "label": "Fib Fan",
+      "labelZh": "斐波那契扇形",
+      "group": "fibonacci",
+      "groupZh": "斐波那契与江恩",
+      "sourceOffset": 637793,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "fibfan",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L766",
+      "status": "core-native"
+    },
+    {
+      "type": "fibtimezones",
+      "label": "Fib Time Zones",
+      "labelZh": "斐波那契时间区",
+      "group": "fibonacci",
+      "groupZh": "斐波那契与江恩",
+      "sourceOffset": 637935,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "fibtimezones",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L775",
+      "status": "core-native"
+    },
+    {
+      "type": "fibchannel",
+      "label": "Fib Channel",
+      "labelZh": "斐波那契通道",
+      "group": "fibonacci",
+      "groupZh": "斐波那契与江恩",
+      "sourceOffset": 638288,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "fibchannel",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L791",
+      "status": "core-native"
+    },
+    {
+      "type": "fibspeedfan",
+      "label": "Fib Speed Resistance Fan",
+      "labelZh": "斐波那契速度阻力扇",
+      "group": "fibonacci",
+      "groupZh": "斐波那契与江恩",
+      "sourceOffset": 638437,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "fibspeedfan",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L800",
+      "status": "core-native"
+    },
+    {
+      "type": "trendfibtime",
+      "label": "Trend-Based Fib Time",
+      "labelZh": "趋势斐波那契时间",
+      "group": "fibonacci",
+      "groupZh": "斐波那契与江恩",
+      "sourceOffset": 638600,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "trendfibtime",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L809",
+      "status": "core-native"
+    },
+    {
+      "type": "fibcircles",
+      "label": "Fib Circles",
+      "labelZh": "斐波那契圆",
+      "group": "fibonacci",
+      "groupZh": "斐波那契与江恩",
+      "sourceOffset": 639235,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "fibcircles",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L827",
+      "status": "core-native"
+    },
+    {
+      "type": "fibarcs",
+      "label": "Fib Speed Resistance Arcs",
+      "labelZh": "斐波那契速度阻力弧",
+      "group": "fibonacci",
+      "groupZh": "斐波那契与江恩",
+      "sourceOffset": 639385,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "fibarcs",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L836",
+      "status": "core-native"
+    },
+    {
+      "type": "fibwedge",
+      "label": "Fib Wedge",
+      "labelZh": "斐波那契楔形",
+      "group": "fibonacci",
+      "groupZh": "斐波那契与江恩",
+      "sourceOffset": 639546,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "fibwedge",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L845",
+      "status": "core-native"
+    },
+    {
+      "type": "fibspiral",
+      "label": "Fib Spiral",
+      "labelZh": "斐波那契螺旋",
+      "group": "fibonacci",
+      "groupZh": "斐波那契与江恩",
+      "sourceOffset": 639692,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "fibspiral",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L854",
+      "status": "core-native"
+    },
+    {
+      "type": "gannfan",
+      "label": "Gann Fan",
+      "labelZh": "江恩扇形",
+      "group": "fibonacci",
+      "groupZh": "斐波那契与江恩",
+      "sourceOffset": 640046,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "gannfan",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L869",
+      "status": "core-native"
+    },
+    {
+      "type": "gannbox",
+      "label": "Gann Box",
+      "labelZh": "江恩箱",
+      "group": "fibonacci",
+      "groupZh": "斐波那契与江恩",
+      "sourceOffset": 640189,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "gannbox",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L878",
+      "status": "core-native"
+    },
+    {
+      "type": "gannsquare",
+      "label": "Gann Square",
+      "labelZh": "江恩方形",
+      "group": "fibonacci",
+      "groupZh": "斐波那契与江恩",
+      "sourceOffset": 640502,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "gannsquare",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L890",
+      "status": "core-native"
+    },
+    {
+      "type": "gannsquarefixed",
+      "label": "Gann Square Fixed",
+      "labelZh": "固定江恩方形",
+      "group": "fibonacci",
+      "groupZh": "斐波那契与江恩",
+      "sourceOffset": 640825,
+      "registration": "direct",
+      "coreAvailable": false,
+      "coreType": null,
+      "coreSourceUrl": null,
+      "status": "not-in-core-0.11.0"
+    },
+    {
+      "type": "dedekind",
+      "label": "Dedekind Tessellation",
+      "labelZh": "戴德金镶嵌",
+      "group": "geometry",
+      "groupZh": "几何",
+      "sourceOffset": 641212,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "dedekind",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L905",
+      "status": "core-native"
+    },
+    {
+      "type": "sonic",
+      "label": "Sonic",
+      "labelZh": "声速图形",
+      "group": "geometry",
+      "groupZh": "几何",
+      "sourceOffset": 641700,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "sonic",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L924",
+      "status": "core-native"
+    },
+    {
+      "type": "supersonic",
+      "label": "Supersonic",
+      "labelZh": "超声速图形",
+      "group": "geometry",
+      "groupZh": "几何",
+      "sourceOffset": 641838,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "supersonic",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L933",
+      "status": "core-native"
+    },
+    {
+      "type": "goldensonic",
+      "label": "Golden Sonic",
+      "labelZh": "黄金声速图形",
+      "group": "geometry",
+      "groupZh": "几何",
+      "sourceOffset": 642368,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "goldensonic",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L952",
+      "status": "core-native"
+    },
+    {
+      "type": "goldensupersonic",
+      "label": "Golden Supersonic",
+      "labelZh": "黄金超声速图形",
+      "group": "geometry",
+      "groupZh": "几何",
+      "sourceOffset": 642519,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "goldensupersonic",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L961",
+      "status": "core-native"
+    },
+    {
+      "type": "xabcd",
+      "label": "XABCD Pattern",
+      "labelZh": "XABCD形态",
+      "group": "patterns",
+      "groupZh": "形态与波浪",
+      "sourceOffset": 643102,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "xabcd",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L977",
+      "status": "core-native"
+    },
+    {
+      "type": "abcd",
+      "label": "ABCD Pattern",
+      "labelZh": "ABCD形态",
+      "group": "patterns",
+      "groupZh": "形态与波浪",
+      "sourceOffset": 643293,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "abcd",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L986",
+      "status": "core-native"
+    },
+    {
+      "type": "elliottimpulse",
+      "label": "Elliott Impulse Wave (1-5)",
+      "labelZh": "艾略特推动浪1–5",
+      "group": "patterns",
+      "groupZh": "形态与波浪",
+      "sourceOffset": 643460,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "elliottimpulse",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L995",
+      "status": "core-native"
+    },
+    {
+      "type": "elliottcorrection",
+      "label": "Elliott Correction Wave (ABC)",
+      "labelZh": "艾略特调整浪ABC",
+      "group": "patterns",
+      "groupZh": "形态与波浪",
+      "sourceOffset": 643651,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "elliottcorrection",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L1004",
+      "status": "core-native"
+    },
+    {
+      "type": "headshoulders",
+      "label": "Head & Shoulders",
+      "labelZh": "头肩形态",
+      "group": "patterns",
+      "groupZh": "形态与波浪",
+      "sourceOffset": 643848,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "headshoulders",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L1013",
+      "status": "core-native"
+    },
+    {
+      "type": "gartley",
+      "label": "Gartley",
+      "labelZh": "加特利形态",
+      "group": "patterns",
+      "groupZh": "形态与波浪",
+      "sourceOffset": 644246,
+      "registration": "spread",
+      "coreAvailable": true,
+      "coreType": "gartley",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L1025",
+      "status": "core-native"
+    },
+    {
+      "type": "bat",
+      "label": "Bat",
+      "labelZh": "蝙蝠形态",
+      "group": "patterns",
+      "groupZh": "形态与波浪",
+      "sourceOffset": 644310,
+      "registration": "spread",
+      "coreAvailable": true,
+      "coreType": "bat",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L1026",
+      "status": "core-native"
+    },
+    {
+      "type": "butterfly",
+      "label": "Butterfly",
+      "labelZh": "蝴蝶形态",
+      "group": "patterns",
+      "groupZh": "形态与波浪",
+      "sourceOffset": 644366,
+      "registration": "spread",
+      "coreAvailable": true,
+      "coreType": "butterfly",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L1027",
+      "status": "core-native"
+    },
+    {
+      "type": "crab",
+      "label": "Crab",
+      "labelZh": "螃蟹形态",
+      "group": "patterns",
+      "groupZh": "形态与波浪",
+      "sourceOffset": 644434,
+      "registration": "spread",
+      "coreAvailable": true,
+      "coreType": "crab",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L1028",
+      "status": "core-native"
+    },
+    {
+      "type": "shark",
+      "label": "Shark",
+      "labelZh": "鲨鱼形态",
+      "group": "patterns",
+      "groupZh": "形态与波浪",
+      "sourceOffset": 644492,
+      "registration": "spread",
+      "coreAvailable": true,
+      "coreType": "shark",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L1029",
+      "status": "core-native"
+    },
+    {
+      "type": "cypher",
+      "label": "Cypher",
+      "labelZh": "赛福形态",
+      "group": "patterns",
+      "groupZh": "形态与波浪",
+      "sourceOffset": 644552,
+      "registration": "spread",
+      "coreAvailable": true,
+      "coreType": "cypher",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L1030",
+      "status": "core-native"
+    },
+    {
+      "type": "datepricerange",
+      "label": "Date & Price Range",
+      "labelZh": "日期与价格区间",
+      "group": "measure",
+      "groupZh": "测量",
+      "sourceOffset": 644801,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "datepricerange",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L1037",
+      "status": "core-native"
+    },
+    {
+      "type": "long-position",
+      "label": "Long Position",
+      "labelZh": "多头仓位图",
+      "group": "measure",
+      "groupZh": "测量",
+      "sourceOffset": 645375,
+      "registration": "direct",
+      "coreAvailable": false,
+      "coreType": null,
+      "coreSourceUrl": null,
+      "status": "not-in-core-0.11.0"
+    },
+    {
+      "type": "short-position",
+      "label": "Short Position",
+      "labelZh": "空头仓位图",
+      "group": "measure",
+      "groupZh": "测量",
+      "sourceOffset": 645545,
+      "registration": "direct",
+      "coreAvailable": false,
+      "coreType": null,
+      "coreSourceUrl": null,
+      "status": "not-in-core-0.11.0"
+    },
+    {
+      "type": "position",
+      "label": "Long/Short Position",
+      "labelZh": "多空仓位图",
+      "group": "measure",
+      "groupZh": "测量",
+      "sourceOffset": 645717,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "position",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L1053",
+      "status": "core-native"
+    },
+    {
+      "type": "magnifier",
+      "label": "Magnifier",
+      "labelZh": "局部放大器",
+      "group": "measure",
+      "groupZh": "测量",
+      "sourceOffset": 646015,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "magnifier",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L1067",
+      "status": "core-native"
+    },
+    {
+      "type": "anchoredvwap",
+      "label": "Anchored VWAP",
+      "labelZh": "锚定VWAP",
+      "group": "measure",
+      "groupZh": "测量",
+      "sourceOffset": 646337,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "anchoredvwap",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L1084",
+      "status": "core-native"
+    },
+    {
+      "type": "fixedrangevp",
+      "label": "Fixed Range Volume Profile",
+      "labelZh": "固定区间成交量分布",
+      "group": "measure",
+      "groupZh": "测量",
+      "sourceOffset": 646604,
+      "registration": "direct",
+      "coreAvailable": true,
+      "coreType": "fixedrangevp",
+      "coreSourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L1097",
+      "status": "core-native"
+    },
+    {
+      "type": "anchoredvp",
+      "label": "Anchored Volume Profile",
+      "labelZh": "锚定成交量分布",
+      "group": "measure",
+      "groupZh": "测量",
+      "sourceOffset": 646768,
+      "registration": "direct",
+      "coreAvailable": false,
+      "coreType": null,
+      "coreSourceUrl": null,
+      "status": "not-in-core-0.11.0"
+    },
+    {
+      "type": "pricealert",
+      "label": "Price Alert",
+      "labelZh": "价格告警线",
+      "group": "measure",
+      "groupZh": "测量",
+      "sourceOffset": 647068,
+      "registration": "direct",
+      "coreAvailable": false,
+      "coreType": null,
+      "coreSourceUrl": null,
+      "status": "not-in-core-0.11.0"
+    },
+    {
+      "type": "fixedrangetpo",
+      "label": "Fixed Range TPO Profile",
+      "labelZh": "固定区间TPO分布",
+      "group": "measure",
+      "groupZh": "测量",
+      "sourceOffset": 647363,
+      "registration": "direct",
+      "coreAvailable": false,
+      "coreType": null,
+      "coreSourceUrl": null,
+      "status": "not-in-core-0.11.0"
+    },
+    {
+      "type": "cycliclines",
+      "label": "Cyclic Lines",
+      "labelZh": "周期线",
+      "group": "measure",
+      "groupZh": "测量",
+      "sourceOffset": 648169,
+      "registration": "direct",
+      "coreAvailable": false,
+      "coreType": null,
+      "coreSourceUrl": null,
+      "status": "not-in-core-0.11.0"
+    },
+    {
+      "type": "timecycles",
+      "label": "Time Cycles",
+      "labelZh": "时间周期",
+      "group": "measure",
+      "groupZh": "测量",
+      "sourceOffset": 648326,
+      "registration": "direct",
+      "coreAvailable": false,
+      "coreType": null,
+      "coreSourceUrl": null,
+      "status": "not-in-core-0.11.0"
+    },
+    {
+      "type": "sineline",
+      "label": "Sine Line",
+      "labelZh": "正弦线",
+      "group": "measure",
+      "groupZh": "测量",
+      "sourceOffset": 648503,
+      "registration": "direct",
+      "coreAvailable": false,
+      "coreType": null,
+      "coreSourceUrl": null,
+      "status": "not-in-core-0.11.0"
+    },
+    {
+      "type": "daterange",
+      "label": "Date Range",
+      "labelZh": "日期区间",
+      "group": "measure",
+      "groupZh": "测量",
+      "sourceOffset": 648654,
+      "registration": "direct",
+      "coreAvailable": false,
+      "coreType": null,
+      "coreSourceUrl": null,
+      "status": "not-in-core-0.11.0"
+    },
+    {
+      "type": "pricerange",
+      "label": "Price Range",
+      "labelZh": "价格区间",
+      "group": "measure",
+      "groupZh": "测量",
+      "sourceOffset": 648820,
+      "registration": "direct",
+      "coreAvailable": false,
+      "coreType": null,
+      "coreSourceUrl": null,
+      "status": "not-in-core-0.11.0"
+    },
+    {
+      "type": "arrowmarker",
+      "label": "Arrow Marker",
+      "labelZh": "箭头指示标记",
+      "group": "shapes",
+      "groupZh": "形状",
+      "sourceOffset": 648987,
+      "registration": "direct",
+      "coreAvailable": false,
+      "coreType": null,
+      "coreSourceUrl": null,
+      "status": "not-in-core-0.11.0"
+    },
+    {
+      "type": "threedrives",
+      "label": "Three Drives Pattern",
+      "labelZh": "三驱动形态",
+      "group": "patterns",
+      "groupZh": "形态与波浪",
+      "sourceOffset": 649278,
+      "registration": "spread",
+      "coreAvailable": false,
+      "coreType": null,
+      "coreSourceUrl": null,
+      "status": "not-in-core-0.11.0"
+    },
+    {
+      "type": "trianglepattern",
+      "label": "Triangle Pattern",
+      "labelZh": "三角形态",
+      "group": "patterns",
+      "groupZh": "形态与波浪",
+      "sourceOffset": 649433,
+      "registration": "spread",
+      "coreAvailable": false,
+      "coreType": null,
+      "coreSourceUrl": null,
+      "status": "not-in-core-0.11.0"
+    },
+    {
+      "type": "elliotttriangle",
+      "label": "Elliott Triangle Wave (ABCDE)",
+      "labelZh": "艾略特三角浪ABCDE",
+      "group": "patterns",
+      "groupZh": "形态与波浪",
+      "sourceOffset": 649610,
+      "registration": "spread",
+      "coreAvailable": false,
+      "coreType": null,
+      "coreSourceUrl": null,
+      "status": "not-in-core-0.11.0"
+    },
+    {
+      "type": "elliottdoublecombo",
+      "label": "Elliott Double Combo Wave (WXY)",
+      "labelZh": "艾略特双重组合浪WXY",
+      "group": "patterns",
+      "groupZh": "形态与波浪",
+      "sourceOffset": 649778,
+      "registration": "spread",
+      "coreAvailable": false,
+      "coreType": null,
+      "coreSourceUrl": null,
+      "status": "not-in-core-0.11.0"
+    },
+    {
+      "type": "elliotttriplecombo",
+      "label": "Elliott Triple Combo Wave (WXYXZ)",
+      "labelZh": "艾略特三重组合浪WXYXZ",
+      "group": "patterns",
+      "groupZh": "形态与波浪",
+      "sourceOffset": 649951,
+      "registration": "spread",
+      "coreAvailable": false,
+      "coreType": null,
+      "coreSourceUrl": null,
+      "status": "not-in-core-0.11.0"
+    },
+    {
+      "type": "projection",
+      "label": "Projection",
+      "labelZh": "投影",
+      "group": "measure",
+      "groupZh": "测量",
+      "sourceOffset": 650288,
+      "registration": "direct",
+      "coreAvailable": false,
+      "coreType": null,
+      "coreSourceUrl": null,
+      "status": "not-in-core-0.11.0"
+    },
+    {
+      "type": "forecast",
+      "label": "Forecast",
+      "labelZh": "预测",
+      "group": "measure",
+      "groupZh": "测量",
+      "sourceOffset": 650454,
+      "registration": "direct",
+      "coreAvailable": false,
+      "coreType": null,
+      "coreSourceUrl": null,
+      "status": "not-in-core-0.11.0"
+    },
+    {
+      "type": "barspattern",
+      "label": "Bars Pattern",
+      "labelZh": "K线形态复制",
+      "group": "measure",
+      "groupZh": "测量",
+      "sourceOffset": 650699,
+      "registration": "direct",
+      "coreAvailable": false,
+      "coreType": null,
+      "coreSourceUrl": null,
+      "status": "not-in-core-0.11.0"
+    },
+    {
+      "type": "ghostfeed",
+      "label": "Ghost Feed",
+      "labelZh": "模拟K线路径",
+      "group": "measure",
+      "groupZh": "测量",
+      "sourceOffset": 650997,
+      "registration": "direct",
+      "coreAvailable": false,
+      "coreType": null,
+      "coreSourceUrl": null,
+      "status": "not-in-core-0.11.0"
+    },
+    {
+      "type": "anchoredtext",
+      "label": "Anchored Text",
+      "labelZh": "固定位置文字",
+      "group": "annotations",
+      "groupZh": "文字与注释",
+      "sourceOffset": 651416,
+      "registration": "direct",
+      "coreAvailable": false,
+      "coreType": null,
+      "coreSourceUrl": null,
+      "status": "not-in-core-0.11.0"
+    },
+    {
+      "type": "anchorednote",
+      "label": "Anchored Note",
+      "labelZh": "固定位置便笺",
+      "group": "annotations",
+      "groupZh": "文字与注释",
+      "sourceOffset": 651588,
+      "registration": "direct",
+      "coreAvailable": false,
+      "coreType": null,
+      "coreSourceUrl": null,
+      "status": "not-in-core-0.11.0"
+    },
+    {
+      "type": "table",
+      "label": "Table",
+      "labelZh": "表格",
+      "group": "annotations",
+      "groupZh": "文字与注释",
+      "sourceOffset": 651869,
+      "registration": "direct",
+      "coreAvailable": false,
+      "coreType": null,
+      "coreSourceUrl": null,
+      "status": "not-in-core-0.11.0"
+    },
+    {
+      "type": "image",
+      "label": "Image",
+      "labelZh": "图片",
+      "group": "annotations",
+      "groupZh": "文字与注释",
+      "sourceOffset": 652156,
+      "registration": "direct",
+      "coreAvailable": false,
+      "coreType": null,
+      "coreSourceUrl": null,
+      "status": "not-in-core-0.11.0"
+    },
+    {
+      "type": "xpost",
+      "label": "Post",
+      "labelZh": "社交帖子",
+      "group": "annotations",
+      "groupZh": "文字与注释",
+      "sourceOffset": 652379,
+      "registration": "direct",
+      "coreAvailable": false,
+      "coreType": null,
+      "coreSourceUrl": null,
+      "status": "not-in-core-0.11.0"
+    },
+    {
+      "type": "doublecurve",
+      "label": "Double Curve",
+      "labelZh": "双曲线",
+      "group": "shapes",
+      "groupZh": "形状",
+      "sourceOffset": 652590,
+      "registration": "direct",
+      "coreAvailable": false,
+      "coreType": null,
+      "coreSourceUrl": null,
+      "status": "not-in-core-0.11.0"
+    }
+  ],
+  "coreTools": [
+    {
+      "type": "trendline",
+      "label": "Trend Line",
+      "group": "lines",
+      "anchors": {
+        "min": 2,
+        "max": 2,
+        "slots": [
+          {
+            "role": "p1",
+            "free": "both"
+          },
+          {
+            "role": "p2",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "趋势线",
+      "groupZh": "线条",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L283"
+    },
+    {
+      "type": "hline",
+      "label": "Horizontal Line",
+      "group": "lines",
+      "anchors": {
+        "min": 1,
+        "max": 1,
+        "slots": [
+          {
+            "role": "p",
+            "free": "y"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "水平线",
+      "groupZh": "线条",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L292"
+    },
+    {
+      "type": "ray",
+      "label": "Ray",
+      "group": "lines",
+      "anchors": {
+        "min": 2,
+        "max": 2,
+        "slots": [
+          {
+            "role": "p1",
+            "free": "both"
+          },
+          {
+            "role": "p2",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "射线",
+      "groupZh": "线条",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L305"
+    },
+    {
+      "type": "extendedline",
+      "label": "Extended Line",
+      "group": "lines",
+      "anchors": {
+        "min": 2,
+        "max": 2,
+        "slots": [
+          {
+            "role": "p1",
+            "free": "both"
+          },
+          {
+            "role": "p2",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "延长线",
+      "groupZh": "线条",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L326"
+    },
+    {
+      "type": "vline",
+      "label": "Vertical Line",
+      "group": "lines",
+      "anchors": {
+        "min": 1,
+        "max": 1,
+        "slots": [
+          {
+            "role": "p",
+            "free": "x"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "垂直线",
+      "groupZh": "线条",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L335"
+    },
+    {
+      "type": "hray",
+      "label": "Horizontal Ray",
+      "group": "lines",
+      "anchors": {
+        "min": 1,
+        "max": 1,
+        "slots": [
+          {
+            "role": "p",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "水平射线",
+      "groupZh": "线条",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L344"
+    },
+    {
+      "type": "crossline",
+      "label": "Cross Line",
+      "group": "lines",
+      "anchors": {
+        "min": 1,
+        "max": 1,
+        "slots": [
+          {
+            "role": "p",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "十字线",
+      "groupZh": "线条",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L353"
+    },
+    {
+      "type": "infoline",
+      "label": "Info Line",
+      "group": "lines",
+      "anchors": {
+        "min": 2,
+        "max": 2,
+        "slots": [
+          {
+            "role": "p1",
+            "free": "both"
+          },
+          {
+            "role": "p2",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "信息线",
+      "groupZh": "线条",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L362"
+    },
+    {
+      "type": "trendangle",
+      "label": "Trend Angle",
+      "group": "lines",
+      "anchors": {
+        "min": 2,
+        "max": 2,
+        "slots": [
+          {
+            "role": "p1",
+            "free": "both"
+          },
+          {
+            "role": "p2",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "趋势角",
+      "groupZh": "线条",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L371"
+    },
+    {
+      "type": "box",
+      "label": "Rectangle",
+      "group": "shapes",
+      "anchors": {
+        "min": 2,
+        "max": 2,
+        "slots": [
+          {
+            "role": "c1",
+            "free": "both"
+          },
+          {
+            "role": "c2",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "矩形",
+      "groupZh": "形状",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L380"
+    },
+    {
+      "type": "text",
+      "label": "Text",
+      "group": "annotations",
+      "anchors": {
+        "min": 1,
+        "max": 1,
+        "slots": [
+          {
+            "role": "p",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "文字",
+      "groupZh": "文字与注释",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L389"
+    },
+    {
+      "type": "callout",
+      "label": "Callout",
+      "group": "annotations",
+      "anchors": {
+        "min": 2,
+        "max": 2,
+        "slots": [
+          {
+            "role": "target",
+            "free": "both"
+          },
+          {
+            "role": "box",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "引线标注",
+      "groupZh": "文字与注释",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L401"
+    },
+    {
+      "type": "note",
+      "label": "Note",
+      "group": "annotations",
+      "anchors": {
+        "min": 1,
+        "max": 1,
+        "slots": [
+          {
+            "role": "p",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "便笺",
+      "groupZh": "文字与注释",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L416"
+    },
+    {
+      "type": "pricenote",
+      "label": "Price Note",
+      "group": "annotations",
+      "anchors": {
+        "min": 2,
+        "max": 2,
+        "slots": [
+          {
+            "role": "target",
+            "free": "both"
+          },
+          {
+            "role": "box",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "价格便笺",
+      "groupZh": "文字与注释",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L425"
+    },
+    {
+      "type": "comment",
+      "label": "Comment",
+      "group": "annotations",
+      "anchors": {
+        "min": 2,
+        "max": 2,
+        "slots": [
+          {
+            "role": "target",
+            "free": "both"
+          },
+          {
+            "role": "box",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "评论框",
+      "groupZh": "文字与注释",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L434"
+    },
+    {
+      "type": "pricelabel",
+      "label": "Price Label",
+      "group": "annotations",
+      "anchors": {
+        "min": 1,
+        "max": 1,
+        "slots": [
+          {
+            "role": "p",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "价格标签",
+      "groupZh": "文字与注释",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L443"
+    },
+    {
+      "type": "signpost",
+      "label": "Signpost",
+      "group": "annotations",
+      "anchors": {
+        "min": 2,
+        "max": 2,
+        "slots": [
+          {
+            "role": "target",
+            "free": "both"
+          },
+          {
+            "role": "box",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "路标",
+      "groupZh": "文字与注释",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L452"
+    },
+    {
+      "type": "parallelchannel",
+      "label": "Parallel Channel",
+      "group": "channels",
+      "anchors": {
+        "min": 3,
+        "max": 3,
+        "slots": [
+          {
+            "role": "p1",
+            "free": "both"
+          },
+          {
+            "role": "p2",
+            "free": "both"
+          },
+          {
+            "role": "offset",
+            "free": "y"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "平行通道",
+      "groupZh": "通道",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L469"
+    },
+    {
+      "type": "disjointchannel",
+      "label": "Disjoint Channel",
+      "group": "channels",
+      "anchors": {
+        "min": 4,
+        "max": 4,
+        "slots": [
+          {
+            "role": "top1",
+            "free": "both"
+          },
+          {
+            "role": "top2",
+            "free": "both"
+          },
+          {
+            "role": "bot1",
+            "free": "both"
+          },
+          {
+            "role": "bot2",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "非平行通道",
+      "groupZh": "通道",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L478"
+    },
+    {
+      "type": "flattopbottom",
+      "label": "Flat Top/Bottom",
+      "group": "channels",
+      "anchors": {
+        "min": 3,
+        "max": 3,
+        "slots": [
+          {
+            "role": "p1",
+            "free": "both"
+          },
+          {
+            "role": "p2",
+            "free": "both"
+          },
+          {
+            "role": "flat",
+            "free": "y"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "平顶或平底通道",
+      "groupZh": "通道",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L490"
+    },
+    {
+      "type": "regressionchannel",
+      "label": "Linear Regression",
+      "group": "channels",
+      "anchors": {
+        "min": 2,
+        "max": 2,
+        "slots": [
+          {
+            "role": "start",
+            "free": "x"
+          },
+          {
+            "role": "end",
+            "free": "x"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "线性回归通道",
+      "groupZh": "通道",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L502"
+    },
+    {
+      "type": "pitchfork",
+      "label": "Pitchfork",
+      "group": "pitchforks",
+      "anchors": {
+        "min": 3,
+        "max": 3,
+        "slots": [
+          {
+            "role": "pivot",
+            "free": "both"
+          },
+          {
+            "role": "upper",
+            "free": "both"
+          },
+          {
+            "role": "lower",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "安德鲁斯分叉线",
+      "groupZh": "分叉线",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L511"
+    },
+    {
+      "type": "schiffpitchfork",
+      "label": "Schiff Pitchfork",
+      "group": "pitchforks",
+      "anchors": {
+        "min": 3,
+        "max": 3,
+        "slots": [
+          {
+            "role": "pivot",
+            "free": "both"
+          },
+          {
+            "role": "upper",
+            "free": "both"
+          },
+          {
+            "role": "lower",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "Schiff分叉线",
+      "groupZh": "分叉线",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L527"
+    },
+    {
+      "type": "modifiedschiffpitchfork",
+      "label": "Modified Schiff Pitchfork",
+      "group": "pitchforks",
+      "anchors": {
+        "min": 3,
+        "max": 3,
+        "slots": [
+          {
+            "role": "pivot",
+            "free": "both"
+          },
+          {
+            "role": "upper",
+            "free": "both"
+          },
+          {
+            "role": "lower",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "修正Schiff分叉线",
+      "groupZh": "分叉线",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L536"
+    },
+    {
+      "type": "insidepitchfork",
+      "label": "Inside Pitchfork",
+      "group": "pitchforks",
+      "anchors": {
+        "min": 3,
+        "max": 3,
+        "slots": [
+          {
+            "role": "pivot",
+            "free": "both"
+          },
+          {
+            "role": "upper",
+            "free": "both"
+          },
+          {
+            "role": "lower",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "内部分叉线",
+      "groupZh": "分叉线",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L545"
+    },
+    {
+      "type": "arrow",
+      "label": "Arrow",
+      "group": "shapes",
+      "anchors": {
+        "min": 2,
+        "max": 2,
+        "slots": [
+          {
+            "role": "p1",
+            "free": "both"
+          },
+          {
+            "role": "p2",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "箭头",
+      "groupZh": "形状",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L561"
+    },
+    {
+      "type": "ellipse",
+      "label": "Ellipse",
+      "group": "shapes",
+      "anchors": {
+        "min": 2,
+        "max": 2,
+        "slots": [
+          {
+            "role": "c1",
+            "free": "both"
+          },
+          {
+            "role": "c2",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "椭圆",
+      "groupZh": "形状",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L570"
+    },
+    {
+      "type": "triangle",
+      "label": "Triangle",
+      "group": "shapes",
+      "anchors": {
+        "min": 3,
+        "max": 3,
+        "slots": [
+          {
+            "role": "v1",
+            "free": "both"
+          },
+          {
+            "role": "v2",
+            "free": "both"
+          },
+          {
+            "role": "v3",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "三角形",
+      "groupZh": "形状",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L579"
+    },
+    {
+      "type": "polyline",
+      "label": "Polyline",
+      "group": "shapes",
+      "anchors": {
+        "min": 2,
+        "max": 512,
+        "slots": []
+      },
+      "placement": "click",
+      "labelZh": "折线",
+      "groupZh": "形状",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L595"
+    },
+    {
+      "type": "freehand",
+      "label": "Brush",
+      "group": "shapes",
+      "anchors": {
+        "min": 2,
+        "max": 512,
+        "slots": []
+      },
+      "placement": "freehand",
+      "labelZh": "画笔",
+      "groupZh": "形状",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L604"
+    },
+    {
+      "type": "highlighter",
+      "label": "Highlighter",
+      "group": "shapes",
+      "anchors": {
+        "min": 2,
+        "max": 512,
+        "slots": []
+      },
+      "placement": "freehand",
+      "labelZh": "荧光笔",
+      "groupZh": "形状",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L614"
+    },
+    {
+      "type": "circle",
+      "label": "Circle",
+      "group": "shapes",
+      "anchors": {
+        "min": 2,
+        "max": 2,
+        "slots": [
+          {
+            "role": "center",
+            "free": "both"
+          },
+          {
+            "role": "edge",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "圆形",
+      "groupZh": "形状",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L637"
+    },
+    {
+      "type": "rotatedrect",
+      "label": "Rotated Rectangle",
+      "group": "shapes",
+      "anchors": {
+        "min": 3,
+        "max": 3,
+        "slots": [
+          {
+            "role": "p1",
+            "free": "both"
+          },
+          {
+            "role": "p2",
+            "free": "both"
+          },
+          {
+            "role": "w",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "旋转矩形",
+      "groupZh": "形状",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L646"
+    },
+    {
+      "type": "path",
+      "label": "Path",
+      "group": "shapes",
+      "anchors": {
+        "min": 2,
+        "max": 512,
+        "slots": []
+      },
+      "placement": "click",
+      "labelZh": "路径",
+      "groupZh": "形状",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L655"
+    },
+    {
+      "type": "arc",
+      "label": "Arc",
+      "group": "shapes",
+      "anchors": {
+        "min": 3,
+        "max": 3,
+        "slots": [
+          {
+            "role": "p1",
+            "free": "both"
+          },
+          {
+            "role": "p2",
+            "free": "both"
+          },
+          {
+            "role": "apex",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "圆弧",
+      "groupZh": "形状",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L664"
+    },
+    {
+      "type": "curve",
+      "label": "Curve",
+      "group": "shapes",
+      "anchors": {
+        "min": 3,
+        "max": 3,
+        "slots": [
+          {
+            "role": "p1",
+            "free": "both"
+          },
+          {
+            "role": "p2",
+            "free": "both"
+          },
+          {
+            "role": "control",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "曲线",
+      "groupZh": "形状",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L673"
+    },
+    {
+      "type": "arrowmarkup",
+      "label": "Arrow Mark Up",
+      "group": "shapes",
+      "anchors": {
+        "min": 1,
+        "max": 1,
+        "slots": [
+          {
+            "role": "p",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "向上箭头标记",
+      "groupZh": "形状",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L682"
+    },
+    {
+      "type": "arrowmarkdown",
+      "label": "Arrow Mark Down",
+      "group": "shapes",
+      "anchors": {
+        "min": 1,
+        "max": 1,
+        "slots": [
+          {
+            "role": "p",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "向下箭头标记",
+      "groupZh": "形状",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L691"
+    },
+    {
+      "type": "flagmark",
+      "label": "Flag",
+      "group": "stamps",
+      "anchors": {
+        "min": 1,
+        "max": 1,
+        "slots": [
+          {
+            "role": "p",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "旗帜",
+      "groupZh": "标记",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L706"
+    },
+    {
+      "type": "iconstamp",
+      "label": "Icon",
+      "group": "stamps",
+      "anchors": {
+        "min": 1,
+        "max": 1,
+        "slots": [
+          {
+            "role": "p",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "图标印章",
+      "groupZh": "标记",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L715"
+    },
+    {
+      "type": "fibretracement",
+      "label": "Fib Retracement",
+      "group": "fibonacci",
+      "anchors": {
+        "min": 2,
+        "max": 2,
+        "slots": [
+          {
+            "role": "p1",
+            "free": "both"
+          },
+          {
+            "role": "p2",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "斐波那契回撤",
+      "groupZh": "斐波那契与江恩",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L731"
+    },
+    {
+      "type": "fibextension",
+      "label": "Fib Extension",
+      "group": "fibonacci",
+      "anchors": {
+        "min": 2,
+        "max": 2,
+        "slots": [
+          {
+            "role": "p1",
+            "free": "both"
+          },
+          {
+            "role": "p2",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "斐波那契扩展",
+      "groupZh": "斐波那契与江恩",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L740"
+    },
+    {
+      "type": "fibextensiontrend",
+      "label": "Trend-Based Fib Extension",
+      "group": "fibonacci",
+      "anchors": {
+        "min": 3,
+        "max": 3,
+        "slots": [
+          {
+            "role": "a",
+            "free": "both"
+          },
+          {
+            "role": "b",
+            "free": "both"
+          },
+          {
+            "role": "c",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "趋势斐波那契扩展",
+      "groupZh": "斐波那契与江恩",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L752"
+    },
+    {
+      "type": "fibfan",
+      "label": "Fib Fan",
+      "group": "fibonacci",
+      "anchors": {
+        "min": 2,
+        "max": 2,
+        "slots": [
+          {
+            "role": "p1",
+            "free": "both"
+          },
+          {
+            "role": "p2",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "斐波那契扇形",
+      "groupZh": "斐波那契与江恩",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L766"
+    },
+    {
+      "type": "fibtimezones",
+      "label": "Fib Time Zones",
+      "group": "fibonacci",
+      "anchors": {
+        "min": 2,
+        "max": 2,
+        "slots": [
+          {
+            "role": "p1",
+            "free": "both"
+          },
+          {
+            "role": "p2",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "斐波那契时间区",
+      "groupZh": "斐波那契与江恩",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L775"
+    },
+    {
+      "type": "fibchannel",
+      "label": "Fib Channel",
+      "group": "fibonacci",
+      "anchors": {
+        "min": 3,
+        "max": 3,
+        "slots": [
+          {
+            "role": "p1",
+            "free": "both"
+          },
+          {
+            "role": "p2",
+            "free": "both"
+          },
+          {
+            "role": "offset",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "斐波那契通道",
+      "groupZh": "斐波那契与江恩",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L791"
+    },
+    {
+      "type": "fibspeedfan",
+      "label": "Fib Speed Resistance Fan",
+      "group": "fibonacci",
+      "anchors": {
+        "min": 2,
+        "max": 2,
+        "slots": [
+          {
+            "role": "p1",
+            "free": "both"
+          },
+          {
+            "role": "p2",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "斐波那契速度阻力扇",
+      "groupZh": "斐波那契与江恩",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L800"
+    },
+    {
+      "type": "trendfibtime",
+      "label": "Trend-Based Fib Time",
+      "group": "fibonacci",
+      "anchors": {
+        "min": 3,
+        "max": 3,
+        "slots": [
+          {
+            "role": "p1",
+            "free": "both"
+          },
+          {
+            "role": "p2",
+            "free": "both"
+          },
+          {
+            "role": "p3",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "趋势斐波那契时间",
+      "groupZh": "斐波那契与江恩",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L809"
+    },
+    {
+      "type": "fibcircles",
+      "label": "Fib Circles",
+      "group": "fibonacci",
+      "anchors": {
+        "min": 2,
+        "max": 2,
+        "slots": [
+          {
+            "role": "p1",
+            "free": "both"
+          },
+          {
+            "role": "p2",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "斐波那契圆",
+      "groupZh": "斐波那契与江恩",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L827"
+    },
+    {
+      "type": "fibarcs",
+      "label": "Fib Speed Resistance Arcs",
+      "group": "fibonacci",
+      "anchors": {
+        "min": 2,
+        "max": 2,
+        "slots": [
+          {
+            "role": "p1",
+            "free": "both"
+          },
+          {
+            "role": "p2",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "斐波那契速度阻力弧",
+      "groupZh": "斐波那契与江恩",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L836"
+    },
+    {
+      "type": "fibwedge",
+      "label": "Fib Wedge",
+      "group": "fibonacci",
+      "anchors": {
+        "min": 3,
+        "max": 3,
+        "slots": [
+          {
+            "role": "apex",
+            "free": "both"
+          },
+          {
+            "role": "radius",
+            "free": "both"
+          },
+          {
+            "role": "angle",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "斐波那契楔形",
+      "groupZh": "斐波那契与江恩",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L845"
+    },
+    {
+      "type": "fibspiral",
+      "label": "Fib Spiral",
+      "group": "fibonacci",
+      "anchors": {
+        "min": 2,
+        "max": 2,
+        "slots": [
+          {
+            "role": "center",
+            "free": "both"
+          },
+          {
+            "role": "edge",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "斐波那契螺旋",
+      "groupZh": "斐波那契与江恩",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L854"
+    },
+    {
+      "type": "gannfan",
+      "label": "Gann Fan",
+      "group": "fibonacci",
+      "anchors": {
+        "min": 2,
+        "max": 2,
+        "slots": [
+          {
+            "role": "p1",
+            "free": "both"
+          },
+          {
+            "role": "p2",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "江恩扇形",
+      "groupZh": "斐波那契与江恩",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L869"
+    },
+    {
+      "type": "gannbox",
+      "label": "Gann Box",
+      "group": "fibonacci",
+      "anchors": {
+        "min": 2,
+        "max": 2,
+        "slots": [
+          {
+            "role": "p1",
+            "free": "both"
+          },
+          {
+            "role": "p2",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "江恩箱",
+      "groupZh": "斐波那契与江恩",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L878"
+    },
+    {
+      "type": "gannsquare",
+      "label": "Gann Square",
+      "group": "fibonacci",
+      "anchors": {
+        "min": 2,
+        "max": 2,
+        "slots": [
+          {
+            "role": "p1",
+            "free": "both"
+          },
+          {
+            "role": "p2",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "江恩方形",
+      "groupZh": "斐波那契与江恩",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L890"
+    },
+    {
+      "type": "dedekind",
+      "label": "Dedekind Tessellation",
+      "group": "geometry",
+      "anchors": {
+        "min": 2,
+        "max": 2,
+        "slots": [
+          {
+            "role": "c1",
+            "free": "both"
+          },
+          {
+            "role": "c2",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "戴德金镶嵌",
+      "groupZh": "几何",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L905"
+    },
+    {
+      "type": "sonic",
+      "label": "Sonic",
+      "group": "geometry",
+      "anchors": {
+        "min": 2,
+        "max": 2,
+        "slots": [
+          {
+            "role": "d1",
+            "free": "both"
+          },
+          {
+            "role": "d2",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "声速图形",
+      "groupZh": "几何",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L924"
+    },
+    {
+      "type": "supersonic",
+      "label": "Supersonic",
+      "group": "geometry",
+      "anchors": {
+        "min": 2,
+        "max": 2,
+        "slots": [
+          {
+            "role": "d1",
+            "free": "both"
+          },
+          {
+            "role": "d2",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "超声速图形",
+      "groupZh": "几何",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L933"
+    },
+    {
+      "type": "goldensonic",
+      "label": "Golden Sonic",
+      "group": "geometry",
+      "anchors": {
+        "min": 2,
+        "max": 2,
+        "slots": [
+          {
+            "role": "d1",
+            "free": "both"
+          },
+          {
+            "role": "d2",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "黄金声速图形",
+      "groupZh": "几何",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L952"
+    },
+    {
+      "type": "goldensupersonic",
+      "label": "Golden Supersonic",
+      "group": "geometry",
+      "anchors": {
+        "min": 2,
+        "max": 2,
+        "slots": [
+          {
+            "role": "d1",
+            "free": "both"
+          },
+          {
+            "role": "d2",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "黄金超声速图形",
+      "groupZh": "几何",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L961"
+    },
+    {
+      "type": "xabcd",
+      "label": "XABCD Pattern",
+      "group": "patterns",
+      "anchors": {
+        "min": 5,
+        "max": 5,
+        "slots": [
+          {
+            "role": "p0",
+            "free": "both"
+          },
+          {
+            "role": "p1",
+            "free": "both"
+          },
+          {
+            "role": "p2",
+            "free": "both"
+          },
+          {
+            "role": "p3",
+            "free": "both"
+          },
+          {
+            "role": "p4",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "XABCD形态",
+      "groupZh": "形态与波浪",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L977"
+    },
+    {
+      "type": "abcd",
+      "label": "ABCD Pattern",
+      "group": "patterns",
+      "anchors": {
+        "min": 4,
+        "max": 4,
+        "slots": [
+          {
+            "role": "p0",
+            "free": "both"
+          },
+          {
+            "role": "p1",
+            "free": "both"
+          },
+          {
+            "role": "p2",
+            "free": "both"
+          },
+          {
+            "role": "p3",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "ABCD形态",
+      "groupZh": "形态与波浪",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L986"
+    },
+    {
+      "type": "elliottimpulse",
+      "label": "Elliott Impulse Wave (1-5)",
+      "group": "patterns",
+      "anchors": {
+        "min": 5,
+        "max": 5,
+        "slots": [
+          {
+            "role": "p0",
+            "free": "both"
+          },
+          {
+            "role": "p1",
+            "free": "both"
+          },
+          {
+            "role": "p2",
+            "free": "both"
+          },
+          {
+            "role": "p3",
+            "free": "both"
+          },
+          {
+            "role": "p4",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "艾略特推动浪1–5",
+      "groupZh": "形态与波浪",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L995"
+    },
+    {
+      "type": "elliottcorrection",
+      "label": "Elliott Correction Wave (ABC)",
+      "group": "patterns",
+      "anchors": {
+        "min": 3,
+        "max": 3,
+        "slots": [
+          {
+            "role": "p0",
+            "free": "both"
+          },
+          {
+            "role": "p1",
+            "free": "both"
+          },
+          {
+            "role": "p2",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "艾略特调整浪ABC",
+      "groupZh": "形态与波浪",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L1004"
+    },
+    {
+      "type": "headshoulders",
+      "label": "Head & Shoulders",
+      "group": "patterns",
+      "anchors": {
+        "min": 7,
+        "max": 7,
+        "slots": [
+          {
+            "role": "p0",
+            "free": "both"
+          },
+          {
+            "role": "p1",
+            "free": "both"
+          },
+          {
+            "role": "p2",
+            "free": "both"
+          },
+          {
+            "role": "p3",
+            "free": "both"
+          },
+          {
+            "role": "p4",
+            "free": "both"
+          },
+          {
+            "role": "p5",
+            "free": "both"
+          },
+          {
+            "role": "p6",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "头肩形态",
+      "groupZh": "形态与波浪",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L1013"
+    },
+    {
+      "type": "gartley",
+      "label": "Gartley",
+      "group": "patterns",
+      "anchors": {
+        "min": 5,
+        "max": 5,
+        "slots": [
+          {
+            "role": "p0",
+            "free": "both"
+          },
+          {
+            "role": "p1",
+            "free": "both"
+          },
+          {
+            "role": "p2",
+            "free": "both"
+          },
+          {
+            "role": "p3",
+            "free": "both"
+          },
+          {
+            "role": "p4",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "加特利形态",
+      "groupZh": "形态与波浪",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L1025"
+    },
+    {
+      "type": "bat",
+      "label": "Bat",
+      "group": "patterns",
+      "anchors": {
+        "min": 5,
+        "max": 5,
+        "slots": [
+          {
+            "role": "p0",
+            "free": "both"
+          },
+          {
+            "role": "p1",
+            "free": "both"
+          },
+          {
+            "role": "p2",
+            "free": "both"
+          },
+          {
+            "role": "p3",
+            "free": "both"
+          },
+          {
+            "role": "p4",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "蝙蝠形态",
+      "groupZh": "形态与波浪",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L1026"
+    },
+    {
+      "type": "butterfly",
+      "label": "Butterfly",
+      "group": "patterns",
+      "anchors": {
+        "min": 5,
+        "max": 5,
+        "slots": [
+          {
+            "role": "p0",
+            "free": "both"
+          },
+          {
+            "role": "p1",
+            "free": "both"
+          },
+          {
+            "role": "p2",
+            "free": "both"
+          },
+          {
+            "role": "p3",
+            "free": "both"
+          },
+          {
+            "role": "p4",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "蝴蝶形态",
+      "groupZh": "形态与波浪",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L1027"
+    },
+    {
+      "type": "crab",
+      "label": "Crab",
+      "group": "patterns",
+      "anchors": {
+        "min": 5,
+        "max": 5,
+        "slots": [
+          {
+            "role": "p0",
+            "free": "both"
+          },
+          {
+            "role": "p1",
+            "free": "both"
+          },
+          {
+            "role": "p2",
+            "free": "both"
+          },
+          {
+            "role": "p3",
+            "free": "both"
+          },
+          {
+            "role": "p4",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "螃蟹形态",
+      "groupZh": "形态与波浪",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L1028"
+    },
+    {
+      "type": "shark",
+      "label": "Shark",
+      "group": "patterns",
+      "anchors": {
+        "min": 5,
+        "max": 5,
+        "slots": [
+          {
+            "role": "p0",
+            "free": "both"
+          },
+          {
+            "role": "p1",
+            "free": "both"
+          },
+          {
+            "role": "p2",
+            "free": "both"
+          },
+          {
+            "role": "p3",
+            "free": "both"
+          },
+          {
+            "role": "p4",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "鲨鱼形态",
+      "groupZh": "形态与波浪",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L1029"
+    },
+    {
+      "type": "cypher",
+      "label": "Cypher",
+      "group": "patterns",
+      "anchors": {
+        "min": 5,
+        "max": 5,
+        "slots": [
+          {
+            "role": "p0",
+            "free": "both"
+          },
+          {
+            "role": "p1",
+            "free": "both"
+          },
+          {
+            "role": "p2",
+            "free": "both"
+          },
+          {
+            "role": "p3",
+            "free": "both"
+          },
+          {
+            "role": "p4",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "赛福形态",
+      "groupZh": "形态与波浪",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L1030"
+    },
+    {
+      "type": "datepricerange",
+      "label": "Date & Price Range",
+      "group": "measure",
+      "anchors": {
+        "min": 2,
+        "max": 2,
+        "slots": [
+          {
+            "role": "c1",
+            "free": "both"
+          },
+          {
+            "role": "c2",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "日期与价格区间",
+      "groupZh": "测量",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L1037"
+    },
+    {
+      "type": "position",
+      "label": "Long/Short Position",
+      "group": "measure",
+      "anchors": {
+        "min": 2,
+        "max": 2,
+        "slots": [
+          {
+            "role": "entry",
+            "free": "both"
+          },
+          {
+            "role": "stop",
+            "free": "both"
+          },
+          {
+            "role": "target",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "多空仓位图",
+      "groupZh": "测量",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L1053"
+    },
+    {
+      "type": "magnifier",
+      "label": "Magnifier",
+      "group": "measure",
+      "placementHint": "Drag an area on the chart to view it at a lower timeframe",
+      "anchors": {
+        "min": 2,
+        "max": 2,
+        "slots": [
+          {
+            "role": "c1",
+            "free": "both"
+          },
+          {
+            "role": "c2",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "drag",
+      "labelZh": "局部放大器",
+      "groupZh": "测量",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L1067"
+    },
+    {
+      "type": "anchoredvwap",
+      "label": "Anchored VWAP",
+      "group": "measure",
+      "anchors": {
+        "min": 1,
+        "max": 1,
+        "slots": [
+          {
+            "role": "anchor",
+            "free": "x"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "锚定VWAP",
+      "groupZh": "测量",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L1084"
+    },
+    {
+      "type": "fixedrangevp",
+      "label": "Fixed Range Volume Profile",
+      "group": "measure",
+      "anchors": {
+        "min": 2,
+        "max": 2,
+        "slots": [
+          {
+            "role": "start",
+            "free": "x"
+          },
+          {
+            "role": "end",
+            "free": "x"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "固定区间成交量分布",
+      "groupZh": "测量",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L1097"
+    },
+    {
+      "type": "fairvaluegap",
+      "label": "Fair Value Gap",
+      "group": "priceaction",
+      "placementHint": "Click the middle candle of a gap",
+      "anchors": {
+        "min": 1,
+        "max": 1,
+        "slots": [
+          {
+            "role": "candle",
+            "free": "x"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "公允价值缺口",
+      "groupZh": "价格行为",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L1111"
+    },
+    {
+      "type": "orderblock",
+      "label": "Order Block",
+      "group": "priceaction",
+      "placementHint": "Click the candle that forms the block",
+      "anchors": {
+        "min": 1,
+        "max": 1,
+        "slots": [
+          {
+            "role": "candle",
+            "free": "x"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "订单块",
+      "groupZh": "价格行为",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L1121"
+    },
+    {
+      "type": "liquidity",
+      "label": "Liquidity",
+      "group": "priceaction",
+      "placementHint": "Click near a candle's high or low",
+      "anchors": {
+        "min": 1,
+        "max": 1,
+        "slots": [
+          {
+            "role": "candle",
+            "free": "both"
+          }
+        ]
+      },
+      "placement": "click",
+      "labelZh": "流动性水平",
+      "groupZh": "价格行为",
+      "sourceUrl": "https://github.com/LuxAlgo/Vela/blob/c960d3f2e5e5e8786a1193a7aad3d30eace502ff/src/core/drawings/registry.ts#L1131"
+    }
+  ]
+}

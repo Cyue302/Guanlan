@@ -1,0 +1,15 @@
+import {createRequestScope} from './prototype/request-scope.js';
+import {accountContext} from './account-context.mjs';
+import {b64} from './prototype/account-crypto.js';
+import {normalizeSyncURL} from './prototype/personal-sync.js';
+// The local unlocked account authenticates to the same personal account remotely.
+// The frontend stores a URL, never a reusable remote bearer or the account password.
+export function createAccountSyncProxy(){const tokens=new Map(),scope=createRequestScope(25000),pending=new Set();let closed=false,closing;
+  function call(url,route,input,token){const work=scope.run(signal=>send(url,route,input,token,signal));pending.add(work);work.then(()=>pending.delete(work),()=>pending.delete(work));return work;}
+  async function send(url,route,input,token,signal){const response=await fetch(url+route,{method:input?'POST':'GET',redirect:'error',headers:{...(token?{'X-Guanlan-Session':token}:{}),...(input?{'Content-Type':'application/json'}:{})},...(input?{body:JSON.stringify(input)}:{}),signal});const text=await response.text();if(text.length>20000000)throw Error('同步响应过大');const value=JSON.parse(text);if(!response.ok||!value.ok)throw Object.assign(Error(value.error?.message||'个人服务器同步未完成'),{status:response.status});return value;}
+  async function login(url){const c=accountContext();const value=await call(url,'/api/accounts/unlock',{username:c.descriptor.username,master:b64(c.master)});if(value.descriptor?.id!==c.descriptor.id)throw Error('远程账户身份不匹配');if(closed)throw Error('同步代理已关闭');tokens.set(url,value.token);return value.token;}
+  return {async handle(req,res,url){if(!url.pathname.startsWith('/api/account-sync/'))return false;try{if(closed)throw Error('同步代理已关闭');const action=url.pathname.split('/').at(-1);if(req.method!=='POST'||!['status','exchange','resolve'].includes(action))throw Error('同步操作无效');let raw='';req.setEncoding?.('utf8');for await(const chunk of req){raw+=chunk;if(Buffer.byteLength(raw)>12000000)throw Error('同步请求过大');}const value=JSON.parse(raw),destination=normalizeSyncURL(value.url,{allowHTTP:false,origin:undefined});let token=tokens.get(destination)||await login(destination),result;
+      try{result=await call(destination,'/api/sync/'+action,value.input,token);}catch(e){if(e.status!==401)throw e;token=await login(destination);result=await call(destination,'/api/sync/'+action,value.input,token);}
+      if(res.destroyed||res.writableEnded)return true;res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(result));
+    }catch(e){if(res.destroyed||res.writableEnded)return true;res.writeHead(400,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify({ok:false,error:{message:e.message}}));}return true;},close(){if(closing)return closing;closed=true;scope.close();closing=(async()=>{await Promise.allSettled([...pending]);await Promise.allSettled([...tokens].map(([url,token])=>send(url,'/api/accounts/lock',{},token,AbortSignal.timeout(2000))));tokens.clear();})();return closing;}};
+}

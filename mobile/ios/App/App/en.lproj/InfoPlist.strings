@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "Guanlan";
+"CFBundleName" = "Guanlan";
+"NSLocalNetworkUsageDescription" = "Connect to your personal server or WebDAV to synchronize encrypted drawings and notes.";

@@ -1,0 +1,11 @@
+import {createRequestScope} from './request-scope.js';
+export function mountMobileServerSettings(container){
+ const scope=createRequestScope();let disposed=false;
+ container.innerHTML='<details class="settings-form"><summary>行情与研究服务器</summary><p class="settings-hint">本机直接调用行情、TradingView 账户和 AI。个人服务器为可选数据连接；绘图与笔记的同步方式在下方单独选择。</p><label class="field-label">个人服务器地址<input data-server-url class="field-input" type="url" placeholder="https://你的服务器"></label><label><input data-server-http type="checkbox"> 允许局域网 IP 使用 HTTP</label><div class="utility-actions"><button data-server-test>测试账户连接</button><button data-server-save>保存</button><button data-server-local>使用本机</button></div><p data-server-status role="status"></p></details>';
+ const $=s=>container.querySelector(s),status=$('[data-server-status]');
+ async function request(body){return scope.run(async signal=>{const response=await fetch('/api/mobile/server',{...(body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{}),signal});const value=await response.json();if(!response.ok||!value.ok)throw Error(value.error?.message||'连接失败');return value;});}
+ async function run(action){for(const b of container.querySelectorAll('button'))b.disabled=true;try{const value=await request({action:action==='test'?'test':'save',url:action==='local'?'':$('[data-server-url]').value,allowHTTP:$('[data-server-http]').checked});if(disposed)return;status.textContent=action==='test'?'同名账户连接通过':value.config.url?'已保存服务器，正在重新加载行情。':'已切换至本机行情。';if(action==='local')$('[data-server-url]').value='';if(action!=='test')dispatchEvent(new Event('guanlan-mobile-server-changed'));}catch(e){if(!disposed)status.textContent=e.message;}finally{if(!disposed)for(const b of container.querySelectorAll('button'))b.disabled=false;}}
+ $('[data-server-test]').onclick=()=>void run('test');$('[data-server-save]').onclick=()=>void run('save');$('[data-server-local]').onclick=()=>void run('local');
+ void request().then(v=>{if(!disposed){$('[data-server-url]').value=v.config.url;$('[data-server-http]').checked=!!v.config.allowHTTP;}}).catch(e=>{if(!disposed)status.textContent=e.message;});
+ return {destroy(){disposed=true;scope.close();container.replaceChildren();}};
+}

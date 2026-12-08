@@ -1,0 +1,35 @@
+/* Host layout only. Vela's native chart/drawing controls supply their own styles. */
+/* Vela's controls are layered, while the host button reset is not. Restore
+   state fills here so a hovered item cannot erase the selected indication. */
+:is(.vela-sd-tab,.vela-sd-itab,.vela-sd-toc-btn){color:var(--vela-fg-muted);background:transparent}
+:is(.vela-sd-tab,.vela-sd-itab,.vela-sd-toc-btn):hover{background:var(--vela-hover);color:var(--vela-fg-bright)}
+:is(.vela-sd-tab,.vela-sd-itab,.vela-sd-toc-btn).on{background:var(--vela-hover-strong);color:var(--vela-fg-bright);box-shadow:inset 3px 0 0 var(--vela-fg-bright)}
+:is(.vela-sd-tab,.vela-sd-itab,.vela-sd-toc-btn):focus-visible{outline:2px solid var(--vela-focus);outline-offset:-2px}
+.vela-select-item:not([data-disabled]):is(:hover,[data-highlighted]){background:var(--vela-hover);color:var(--vela-fg-bright)}
+.vela-select-item[data-checked]:not([data-disabled]){background:var(--vela-hover-strong);color:var(--vela-fg-bright);box-shadow:inset 3px 0 0 var(--vela-fg-bright)}
+.chart-surface{min-width:0;overflow:visible;isolation:isolate;margin:0;min-height:0}
+.chart-surface>div{height:100%;min-height:0}
+.chart-card-head{padding:6px 9px 2px;gap:6px}.chart-quote{padding:0 9px 3px}.chart-quote strong{font-size:16px}
+.chart-surface button:disabled{cursor:default}.chart-card{overflow:hidden}.chart-card.selected{z-index:40}
+.brand b{font-size:17px;letter-spacing:1px}.brand{gap:7px}
+.ai-context{flex:none}.ai-welcome{padding-top:4px}.connection-state{font-size:12px;color:var(--muted)}
+.ai-compose{padding:8px}.compose-footer{padding:0}.ai-panel .ai-context .context-dot{display:none}
+.drawing-toolbar{width:36px;gap:5px;padding-top:7px}.drawing-toolbar .tool-button{width:28px}
+.drawing-toolbar .drawing-bottom{padding-bottom:5px}
+.compare-heading{padding:7px 12px}.compare-heading h1{font-size:14px;margin:0}
+.tool-search{margin:0 20px 12px;display:block;width:calc(100% - 40px);padding:9px 11px;border-radius:4px}
+.tool-catalog{padding:0 20px 20px;max-height:55vh;overflow:auto}.tool-catalog h3{font-size:12px;color:var(--muted);font-weight:500;margin:14px 0 6px}
+.tool-catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.tool-catalog button{display:flex;flex-direction:column;align-items:flex-start;white-space:normal;text-align:left;padding:7px 9px;border:1px solid var(--line);border-radius:4px;font-size:12px;min-width:0}
+.tool-catalog button:hover{background:var(--raised);border-color:var(--mint)}.tool-catalog button small{font-size:10px;color:var(--muted)}
+.statusbar a{color:var(--muted);text-decoration:underline}.status-market{white-space:nowrap}
+@media(max-width:1100px){.status-market>span:not(:last-child),.status-market>i{display:none}.statusbar{font-size:9px}.chart-footer #tool-hint{display:none}}
+
+/* Every card is a separate Vela workspace; the inner cross-chart sync toggle
+   cannot synchronize the outer cards, so it is not exposed as a working action. */
+.vela-ws-toolbar button[aria-label="在所有图表上同步画图"],.vela-ws-toolbar button[aria-label="Sync drawings on all charts"]{display:none!important}
+#active-source{max-width:112px;border:1px solid var(--line);background:var(--surface);border-radius:4px;font-size:11px;padding:4px}
+.card-data-detail{display:block;flex:none;height:19px;overflow:hidden;text-overflow:ellipsis;color:var(--muted);text-align:left;padding:0 9px;font-size:9px;border-bottom:1px solid var(--line-soft)}
+.chart-feed-message{position:absolute;z-index:20;left:45px;right:8px;top:50%;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:5px;font-size:12px;white-space:normal;overflow-wrap:anywhere;text-align:center}
+.chart-feed-message button{display:block;margin:8px auto 0;border:1px solid var(--mint);border-radius:4px;padding:3px 16px}
+.alert-log{max-height:260px;overflow:auto;padding:8px 20px}.alert-record{padding:10px 0;border-bottom:1px solid var(--line)}.alert-record small{display:block;color:var(--muted)}.alert-record button{margin:5px 8px 0 0;color:var(--mint);font-size:12px}
+@media(max-width:1100px){#tv-account{font-size:10px}#active-source{max-width:78px}.workspace-actions{gap:7px}}

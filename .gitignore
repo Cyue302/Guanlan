@@ -1,0 +1,27 @@
+.DS_Store
+node_modules/
+*.log
+data/
+release/
+dist/
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.sqlite*
+*.enc.json
+# Local account and deployment validation records are not public source.
+docs/*-verification.json
+docs/*-smoke*.json
+docs/windows-*.json
+docs/windows-desktop-render.png
+docs/distribution-privacy-audit.json
+docs/desktop-archive-verification.json
+
+Guanlan.html
+*.heapsnapshot
+*.jks
+*.keystore
+*.p12
+*.mobileprovision

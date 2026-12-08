@@ -1,0 +1,27 @@
+{
+  "name": "guanlan-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "stage": "node scripts/stage.mjs",
+    "sync": "npm run stage && cap sync",
+    "android": "npm run sync && node scripts/build.mjs android",
+    "ios": "npm run sync && node scripts/build.mjs ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.6.0",
+    "@capacitor/core": "8.6.0",
+    "@capacitor/filesystem": "8.1.0",
+    "@capacitor/ios": "8.6.0",
+    "@capacitor/local-notifications": "8.3.1",
+    "@capacitor/share": "8.0.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.6.0",
+    "esbuild": "0.28.2"
+  },
+  "overrides": {
+    "tar": "8.1.5"
+  }
+}

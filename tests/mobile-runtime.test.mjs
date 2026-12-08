@@ -1,0 +1,60 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {once} from 'node:events';
+import {mkdtemp,rm} from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import {indexedDB} from 'fake-indexeddb';
+import {accountRegistry} from '../prototype/account-registry.js';
+import {createMobileRuntime} from '../prototype/mobile-runtime.js';
+import {unlockAccount} from '../prototype/account-crypto.js';
+import {setVaultSession} from '../prototype/vault-session.js';
+import {openAccountStorage,clearAccountMemory} from '../prototype/account-storage.js';
+import {PersonalSync} from '../prototype/personal-sync.js';
+
+test('native local account, encrypted offline workspace, relaunch and sync capabilities',async()=>{
+ globalThis.indexedDB=indexedDB;
+ const registry=await accountRegistry(),localURL='capacitor://localhost';globalThis.GuanlanMobile={localURL};
+ const runtime=createMobileRuntime({registry,localURL,market:{request:async()=>({ok:true,bars:[]})},fetcher:async()=>{throw Error('Network unavailable');}});
+ const call=async(path,body,token)=>{const r=await runtime.fetch('/api/'+path,{...(body?{method:'POST',body:JSON.stringify(body)}:{}),headers:token?{'X-Guanlan-Session':token}:{}});return {status:r.status,...await r.json()};};
+ const name='mobile-runtime-test',password='Disposable-native-test-91842';
+ const registered=await call('accounts/register',{username:name,password});assert.equal(registered.ok,true);assert.ok(registered.recoveryKey);
+ assert.equal((await call('accounts/login',{username:name,password:'Wrong-password-91842'})).ok,false);
+ assert.equal((await call('sync/status')).status,401);
+ const unlocked=await unlockAccount(registered.descriptor,password);setVaultSession(unlocked);await openAccountStorage();
+ const fetcher=(url,options={})=>runtime.fetch(url,{...options,headers:{...options.headers,'X-Guanlan-Session':registered.token}});
+ const sync=await new PersonalSync({dbName:'mobile-runtime-test-client',fetcher}).open();
+ await sync.set({id:'note:native-note',kind:'note',scope:'notes',value:{id:'native-note',title:'离线笔记',body:'仅加密后落盘'},deleted:false});
+ await sync.connect({url:localURL,session:true});assert.equal(sync.status().pending,0);assert.equal(sync.status().error,'');
+ await sync.close();await call('accounts/lock',{},registered.token);assert.equal((await call('sync/status',undefined,registered.token)).status,401);
+ const again=await call('accounts/login',{username:name,password});assert.equal(again.ok,true);
+ const fetchAgain=(url,options={})=>runtime.fetch(url,{...options,headers:{...options.headers,'X-Guanlan-Session':again.token}});
+ const restored=await new PersonalSync({dbName:'mobile-runtime-test-client',fetcher:fetchAgain}).open();assert.equal(restored.list('note')[0].title,'离线笔记');await restored.sync();assert.equal(restored.status().error,'');
+ const config=await call('sync/storage-settings',undefined,again.token);assert.deepEqual(config.supportedKinds,['local','webdav']);
+ assert.equal((await call('ai/settings',undefined,again.token)).status,503);
+ await restored.close();await runtime.close();registry.close();unlocked.master.fill(0);unlocked.dataKey.fill(0);setVaultSession(null);clearAccountMemory();delete globalThis.GuanlanMobile;
+});
+
+
+test('native personal-server login, retry after expired token and offline queue upload',{timeout:40000},async t=>{
+ const directory=await mkdtemp(path.join(os.tmpdir(),'guanlan-native-server-'));
+ const child=spawn(process.execPath,['server.mjs'],{env:{...process.env,PORT:'0',GUANLAN_DATA_DIR:directory,GUANLAN_AI_CONFIG:path.join(directory,'ai.json'),GUANLAN_TV_DIR:path.join(directory,'tv'),SYNC_DATA_DIR:path.join(directory,'sync'),GUANLAN_WEB_ORIGIN:'',GUANLAN_DESKTOP_TOKEN:'',GUANLAN_SYNC_WEBDAV_URL:'',GUANLAN_SYNC_S3_BUCKET:''},stdio:['ignore','pipe','pipe']});
+ t.after(async()=>{if(child.exitCode===null){child.kill();await once(child,'exit');}await rm(directory,{recursive:true,force:true});});
+ const server=await new Promise((resolve,reject)=>{let output='';const timer=setTimeout(()=>reject(Error('server startup timeout')),12000);child.stdout.on('data',data=>{output+=data;const match=output.match(/http:\/\/127\.0\.0\.1:\d+/);if(match){clearTimeout(timer);resolve(match[0]);}});child.on('exit',()=>{clearTimeout(timer);reject(Error('server exited'));});});
+ const name='native-remote-test',password='Disposable-mobile-remote-9234';
+ const registered=await fetch(server+'/api/accounts/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:name,password})}).then(r=>r.json());assert.equal(registered.ok,true);
+ globalThis.indexedDB=indexedDB;const registry=await accountRegistry(),localURL='capacitor://localhost';globalThis.GuanlanMobile={localURL};let online=true,remoteToken;
+ const fetcher=async(url,options)=>{if(!online)throw TypeError('offline');const result=await fetch(url,options);if(url.endsWith('/api/accounts/unlock'))remoteToken=(await result.clone().json()).token;return result;};
+ const runtime=createMobileRuntime({registry,localURL,market:{request:async()=>({ok:true})},fetcher});
+ const created=await runtime.fetch('/api/accounts/register',{method:'POST',body:JSON.stringify({username:name,password})}).then(r=>r.json());assert.equal(created.ok,true);
+ const unlocked=await unlockAccount(created.descriptor,password);setVaultSession(unlocked);await openAccountStorage();
+ const native=(url,options={})=>runtime.fetch(url,{...options,headers:{...options.headers,'X-Guanlan-Session':created.token}});
+ const sync=await new PersonalSync({dbName:'native-remote-client',fetcher:native}).open();await sync.connect({url:server,account:true});assert.equal(sync.status().error,'');
+ online=false;await sync.set({id:'note:offline-native',kind:'note',scope:'notes',value:{id:'offline-native',title:'离线补传',body:'native offline upload'},deleted:false});await sync.sync();assert.equal(sync.status().pending,1);
+ online=true;await fetch(server+'/api/accounts/lock',{method:'POST',headers:{'Content-Type':'application/json','X-Guanlan-Session':remoteToken},body:'{}'});
+ await sync.sync();assert.equal(sync.status().pending,0);assert.equal(sync.status().error,'');
+ const status=await fetch(server+'/api/sync/status',{headers:{'X-Guanlan-Session':registered.token}}).then(r=>r.json());
+ const pulled=await fetch(server+'/api/sync/exchange',{method:'POST',headers:{'Content-Type':'application/json','X-Guanlan-Session':registered.token},body:JSON.stringify({version:1,serverId:status.serverId,deviceId:'desktop-reader-native-test',cursor:0,operations:[]})}).then(r=>r.json());assert.equal(pulled.changes[0].value.body,'native offline upload');
+ await sync.close();await runtime.close();registry.close();unlocked.master.fill(0);unlocked.dataKey.fill(0);setVaultSession(null);clearAccountMemory();delete globalThis.GuanlanMobile;
+});
