@@ -97,3 +97,52 @@ test('CSI300 refresh remembers successful exact provider rather than retrying fa
  const m=createMobileMarket({socketFactory,getTVSession:async()=>null,fetcher:async()=>{http++;return response({chart:{result:[{meta:{firstTradeDate:stamps[0]-86400*365},timestamp:[stamps[2]],indicators:{quote:[{open:[12],high:[14],low:[11],close:[13]}]}}]}});}});
  try{const first=await m.request('/api/market/bars',params({asset:'sh',timeframe:'1d',limit:2}));const before=http;assert.equal(first.source.id,'tradingview');const next=await m.request('/api/market/bars',params({asset:'sh',timeframe:'1d',limit:3}));assert.equal(next.source.id,'tradingview');assert.equal(http,before);assert.equal(sockets,2);assert.equal(next.bars.length,3);m.invalidate();await m.request('/api/market/bars',params({asset:'sh',timeframe:'1d',limit:3,preferredSource:'tradingview'}));assert.equal(http,before,'restored chart keeps its proven exact provider');}finally{m.dispose();}
 });
+
+test('TradingView search selection uses authenticated TV bars; Yahoo only supplies adjustment events',async()=>{
+ const {EventEmitter}=await import('node:events');
+ const {encodeTVMessage}=await import('../market-data/tradingview.mjs');
+ for(const limited of [false,true]){
+  const symbol=limited?'TVLIMITTEST':'TVROUTETEST',requests=[],messages=[];
+  const socketFactory=()=>{const s=new EventEmitter();s.terminate=()=>{};s.send=raw=>{const m=JSON.parse(raw.slice(raw.indexOf('~m~',3)+3));messages.push(m);if(['create_series','modify_series','request_more_data'].includes(m.m)){const chart=m.p[0];setImmediate(()=>{
+   s.emit('message',encodeTVMessage('symbol_resolved',[chart,'symbol_1',{type:'stock',timezone:'America/New_York'}]));
+   s.emit('message',encodeTVMessage('timescale_update',[chart,{sds_1:{s:stamps.map((t,i)=>({v:[t,10+i,12+i,9+i,11+i,100]}))}}]));
+   s.emit('message',encodeTVMessage('series_completed',[chart,'sds_1','streaming']));
+  });}};setImmediate(()=>s.emit('open'));return s;};
+  const market=createMobileMarket({socketFactory,getTVSession:async()=>({authToken:'test-tv-token',profileVerifiedAt:Date.now()}),fetcher:async(url,options)=>{
+   requests.push(url);assert.equal(options.headers['User-Agent'],'Mozilla/5.0');
+   if(url.includes('symbol-search'))return response({symbols:[{symbol,prefix:'NASDAQ',description:symbol,type:'stock'}]});
+   assert.equal(new URL(url).searchParams.get('events'),'splits','must never request Yahoo price history instead of TV');
+   if(limited)return new Response('{}',{status:429,headers:{'retry-after':'60'}});
+   return response({chart:{result:[{meta:{symbol,instrumentType:'EQUITY',exchangeName:'NMS',exchangeTimezoneName:'America/New_York',firstTradeDate:stamps[0]},timestamp:[stamps[0]],events:{splits:{event:{date:stamps[2],numerator:2,denominator:1}}}}]}});
+  }});
+  try{
+   const search=await market.request('/api/market/search',params({q:symbol,source:'tradingview'}));const item=search.results[0];assert.equal(item.provider,'tradingview');
+   const q=params({asset:item.asset.id,source:item.provider,timeframe:'1d',limit:'3',adjustment:'split'});
+   if(limited){
+    await assert.rejects(()=>market.request('/api/market/bars',q),e=>e.code==='RATE_LIMIT'&&/TradingView 行情已返回.*复权事件.*Yahoo Finance/.test(e.message));
+    const before=requests.length;
+    await assert.rejects(()=>market.request('/api/market/bars',q),{code:'RATE_LIMIT'});assert.equal(requests.length,before,'honor cooldown without more HTTP calls');
+    q.set('adjustment','source');const native=await market.request('/api/market/bars',q);assert.equal(native.source.id,'tradingview');assert.equal(native.source.priceBasis.mode,'raw');assert.equal(native.source.priceBasis.verified,false);
+   }else{
+    const result=await market.request('/api/market/bars',q);
+    assert.equal(result.source.id,'tradingview');assert.equal(result.source.access,'account');
+    assert.equal(result.bars[0].close,5.5);assert.equal(result.bars[0].volume,200);
+    assert.equal(result.bars.at(-1).close,13);assert.equal(result.source.priceBasis.verified,true);
+    // Once added, main/overlay charts restore the portable asset ID with auto source.
+    q.set('source','auto');const restored=await market.request('/api/market/bars',q);
+    assert.equal(restored.source.id,'tradingview');assert.deepEqual(restored.bars,result.bars);
+    q.set('to',String(stamps[2]));const history=await market.request('/api/market/bars',q);
+    assert.equal(history.source.id,'tradingview');assert.equal(history.source.priceBasis.id,result.source.priceBasis.id);
+    assert.deepEqual(history.bars,result.bars.slice(0,2));q.delete('to');
+    q.set('adjustment','raw');const raw=await market.request('/api/market/bars',q);
+    assert.equal(raw.source.id,'tradingview');assert.equal(raw.bars[0].close,11);assert.equal(raw.bars[0].volume,100);
+    q.set('adjustment','back');q.set('adjustmentBaseDate','2021-01-01');
+    const back=await market.request('/api/market/bars',q);
+    assert.equal(back.source.id,'tradingview');assert.equal(back.bars[0].close,11);assert.equal(back.bars.at(-1).close,26);
+    assert.equal(back.source.priceBasis.quoteScale,2);assert.notEqual(back.source.priceBasis.id,result.source.priceBasis.id);
+   }
+   assert.ok(messages.some(m=>m.m==='set_auth_token'&&m.p[0]==='test-tv-token'));
+   assert.ok(messages.some(m=>m.m==='resolve_symbol'&&m.p.some(p=>typeof p==='string'&&p.includes('NASDAQ:'+symbol))));
+  }finally{market.dispose();}
+ }
+});

@@ -53,7 +53,10 @@ export async function applyCorporateActions(raw,{mapping,asset,timeframe,adjustm
   if(share)try{actions=await eventsFetcher(actionIdentity(mapping.id,mapping.symbol),{now});}catch(e){error=e;}
   const native=raw.metadata?.nativeAdjustment||({eastmoney:'raw',alpaca:'split',yahoo:'split',tradingview:'raw'})[mapping.id]||'unknown';
   const mode=share?(adjustment==='source'?native:adjustment):'not_applicable';
-  if(share&&['split','back'].includes(mode)&&!actions)throw error||new MarketError('ACTION_UNAVAILABLE','复权事件无法核验');
+  if(share&&['split','back'].includes(mode)&&!actions){
+    const provider=({tradingview:'TradingView',eastmoney:'东方财富',alpaca:'Alpaca',yahoo:'Yahoo Finance'})[mapping.id]||mapping.id;
+    throw new MarketError(error?.code||'ACTION_UNAVAILABLE',`${provider} 行情已返回，但复权事件未能核验（Yahoo Finance）：${error?.message||'事件不可用'}。未切换行情数据源或复权口径；可稍后重试，或手动选择数据源原口径。`,error?.status||502);
+  }
   let bars=raw.bars;
   if(share&&actions&&bars[0]?.time<actions.coverageFrom-40*86400&&mode!==native)throw new MarketError('ACTION_COVERAGE','请求早于事件源的可靠覆盖范围，未转换价格');
   const anchorDate=mode==='back'?(adjustmentBaseDate||actions?.anchorDate):null;

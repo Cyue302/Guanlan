@@ -45,7 +45,9 @@ export function createMobileMarket({fetcher=globalThis.fetch.bind(globalThis),so
       const timer=setTimeout(()=>controller.abort(),timeoutMs);
       try {
         check();if((cooldowns.get(host)||0)>Date.now())throw new MarketError('RATE_LIMIT','数据源限制请求频率，请稍后重试',429);
-        const response=await fetcher(url,{method:'GET',headers:{Accept:'application/json',...options.headers},signal:controller.signal});
+        // Match the desktop public-data client. Android's native HTTP bridge
+        // otherwise sends its platform default rather than the WebView UA.
+        const response=await fetcher(url,{method:'GET',headers:{'User-Agent':'Mozilla/5.0',Accept:'application/json',...options.headers},signal:controller.signal});
         if(response.status===429){const seconds=Number(response.headers?.get?.('retry-after'));cooldowns.set(host,Date.now()+Math.max(60000,Math.min(300000,(Number.isFinite(seconds)?seconds:60)*1000)));}
         if(!response.ok)throw new MarketError(response.status===429?'RATE_LIMIT':'UPSTREAM_HTTP',`数据源返回 HTTP ${response.status}，请稍后重试`,response.status===429?429:502);
         const raw=await response.text();if(raw.length>8_000_000)throw new MarketError('UPSTREAM_SIZE','行情响应过大');

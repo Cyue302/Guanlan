@@ -4,7 +4,7 @@
 
 [English](README.en.md) · [完整使用说明](docs/MANUAL.zh-CN.md) · [下载 1.0.0](https://github.com/Felix-Theodore-Zeng/Guanlan/releases/tag/v1.0.0) · [构建说明](docs/BUILD.md) · [iOS 安装与自动续签](docs/IOS-SIDESTORE.zh-CN.md)
 
-当前 1.0.0 桌面下载包包含 TradingView 官方验证完成后的登录状态修复；验证范围见 [验证记录](docs/VALIDATION.md)。
+当前 1.0.0 下载包包含桌面 TradingView 登录状态修复、Android 行情请求修复及 iOS SideStore 注册名称修正。各端修订时间不同，精确构建关系见[发布包与源码对应关系](docs/RELEASE-SOURCES.md)，测试边界见[验证记录](docs/VALIDATION.md)。
 
 ## 功能
 

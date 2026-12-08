@@ -55,3 +55,44 @@ test('remote Chromium uses headless sandboxed private pipe and deletes its tempo
     child.stdio[4].write(JSON.stringify({sessionId:'s',method:'Fetch.requestPaused',params:{requestId:'bad',request:{url:'http://localhost:4173/'}}})+'\0');await new Promise(r=>setImmediate(r));assert(commands.some(x=>x.method==='Fetch.failRequest'&&x.params.requestId==='bad'));
   }finally{await helper.close();}await assert.rejects(access(dir));await assert.rejects(helper.frame());
 });
+
+for(const completion of ['network','navigation'])test(`Web verification observes ${completion} completion before cookie polling and connects with unchanged cookies`,async()=>{
+  let child,dir,cookieReads=0,profileReads=0;
+  const emit=message=>child.stdio[4].write(JSON.stringify({sessionId:'web-session',...message})+'\0');
+  const spawnProcess=(_binary,args)=>{
+    assert(args.includes('--headless=new'));
+    dir=args.find(x=>x.startsWith('--user-data-dir=')).slice('--user-data-dir='.length);
+    child=new EventEmitter();child.stdio=[null,null,null,new PassThrough(),new PassThrough()];
+    child.kill=()=>queueMicrotask(()=>child.emit('exit'));
+    child.stdio[3].on('data',chunk=>{
+      const message=JSON.parse(chunk.toString().replace(/\0$/,''));let result={};
+      if(message.method==='Target.createTarget')result={targetId:'web-target'};
+      if(message.method==='Target.attachToTarget')result={sessionId:'web-session'};
+      if(message.method==='Network.getCookies'){cookieReads++;result={cookies:[{name:'sessionid',value:'unchanged',domain:'.tradingview.com',path:'/'}]};}
+      queueMicrotask(()=>emit({id:message.id,result}));
+    });return child;
+  };
+  const auth=createTradingViewAuth({
+    browserFactory:options=>openIsolatedVerification(options,{remote:true,spawnProcess,candidates:[process.execPath]}),
+    fetcher:async url=>{
+      if(String(url).includes('/tvd/complete/'))return new Response(JSON.stringify({error:'2FA_required',two_factor_types:[{name:'totp'}]}),{headers:{'set-cookie':'sessionid=unchanged; Domain=.tradingview.com'}});
+      profileReads++;return new Response('var user={"username":"web-tester","auth_token":"verified-test-token"};');
+    }
+  });
+  try{
+    const start=await auth.operation('start');
+    const pending=await auth.operation('complete',{...start,link:'tradingview://browser-auth/?token=test'});
+    assert.equal(pending.verificationMode,'web');
+    assert.equal((await auth.operation('status',start)).status,'verification_required');
+    assert.equal(cookieReads,0);assert.equal(profileReads,0);
+    if(completion==='network'){
+      emit({method:'Network.responseReceived',params:{requestId:'verify',response:{url:'https://www.tradingview.com/accounts/two-factor/signin/totp/',status:200}}});
+      emit({method:'Network.loadingFinished',params:{requestId:'verify'}});
+    }else emit({method:'Page.frameNavigated',params:{frame:{url:'https://www.tradingview.com/'}}});
+    const connected=await auth.operation('status',start);
+    assert.equal(connected.status,'connected');assert.equal(cookieReads,1);assert.equal(profileReads,1);
+    assert.equal((await auth.operation('status')).connected,true);
+    assert.doesNotMatch(JSON.stringify(connected),/verified-test-token|unchanged/);
+    await assert.rejects(access(dir));
+  }finally{await auth.close();}
+});
