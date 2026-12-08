@@ -4,6 +4,8 @@ A personal multi-market charting, technical analysis and AI research application
 
 [简体中文](README.md) · [User manual](docs/MANUAL.en.md) · [Download 1.0.0](https://github.com/Felix-Theodore-Zeng/Guanlan/releases/tag/v1.0.0) · [Build and deploy](docs/BUILD.md)
 
+The current 1.0.0 desktop downloads include a fix for login status after TradingView verification. See the [validation record](docs/VALIDATION.md) for test scope.
+
 ## Features
 
 - Real market data and remote symbol search from TradingView, Binance, Yahoo Finance, Eastmoney and configurable HTTP providers. Availability, delays and historical depth depend on the provider.

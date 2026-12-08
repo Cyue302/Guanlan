@@ -4,6 +4,8 @@
 
 [English](README.en.md) · [完整使用说明](docs/MANUAL.zh-CN.md) · [下载 1.0.0](https://github.com/Felix-Theodore-Zeng/Guanlan/releases/tag/v1.0.0) · [构建说明](docs/BUILD.md)
 
+当前 1.0.0 桌面下载包包含 TradingView 官方验证完成后的登录状态修复；验证范围见 [验证记录](docs/VALIDATION.md)。
+
 ## 功能
 
 - **真实行情与搜索**：TradingView、Binance、Yahoo Finance、东方财富，以及可配置的第三方 HTTP 行情与远程品种搜索。可用市场、周期、历史深度和实时权限取决于数据源。

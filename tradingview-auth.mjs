@@ -342,15 +342,17 @@ export function createTradingViewAuth({ fetcher = fetch, browserFactory = openIs
   async function check(a) {
     if (a.busy || !isActive(a, ['verification_required'])) return;
     if(a.browser?.isClosed?.()){invalidate(a,'cancelled');a.message='官方验证窗口已关闭，登录已取消';await stopAttempt(a);return;}
-    if(typeof a.browser?.verificationVersion==='function'){
-      const version=a.browser.verificationVersion();
-      // Observe completion of the official verification request, not cookie rotation.
-      // Avoid hitting the homepage every two seconds while the user enters an OTP.
-      if(version<=0||version===a.profileVerificationVersion&&Date.now()<(a.nextProfileCheck||0))return;
-      a.profileVerificationVersion=version;a.nextProfileCheck=Date.now()+10000;
-    }
     a.busy = true;
     try {
+      if(typeof a.browser?.verificationVersion==='function'){
+        // Native windows live in another process. Query their current state;
+        // a cached version only updated by cookies() would deadlock this gate.
+        const version=await a.browser.verificationVersion();
+        assertActive(a, ['verification_required']);
+        if(a.browser.isClosed?.()){invalidate(a,'cancelled');a.message='官方验证窗口已关闭，登录已取消';await stopAttempt(a);return;}
+        if(version<=0||version===a.profileVerificationVersion&&Date.now()<(a.nextProfileCheck||0))return;
+        a.profileVerificationVersion=version;a.nextProfileCheck=Date.now()+10000;
+      }
       const cookies = await a.browser.cookies();
       assertActive(a, ['verification_required']);
       await establish(a, cookies);

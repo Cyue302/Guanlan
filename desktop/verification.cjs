@@ -31,8 +31,9 @@ function createVerificationWindows(getParent){
       window.on('closed',()=>{void dispose(handle,item).catch(error=>console.warn('验证会话清理失败',error.message));});
       focus();try{await window.loadURL(`https://www.tradingview.com/accounts/two-factor/complete/${input.factor}/`);}catch(error){await close(handle);throw error;}focus();return {handle};
     }
-    const item=windows.get(input.handle);if(action==='close'){await close(input.handle);return {closed:true};}if(!item){if(action==='cookies')return {closed:true,version:0,cookies:[]};throw Error('验证窗口已关闭');}
+    const item=windows.get(input.handle);if(action==='close'){await close(input.handle);return {closed:true};}if(!item){if(action==='cookies'||action==='status')return {closed:true,version:0,cookies:[]};throw Error('验证窗口已关闭');}
     if(action==='focus'){item.focus();return {focusRequested:true};}
+    if(action==='status')return {closed:item.closed,version:item.version};
     if(action==='cookies'){const cookies=item.closed?[]:await item.session.cookies.get({url:'https://www.tradingview.com/'});return {closed:item.closed,version:item.version,cookies:cookies.filter(c=>names.has(c.name)).map(c=>({name:c.name,value:c.value,domain:c.domain,path:c.path,secure:true,httpOnly:true,...(c.expirationDate?{expires:c.expirationDate}:{})}))};}
     throw Error('未知验证窗口操作');
   }

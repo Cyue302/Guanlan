@@ -80,3 +80,9 @@ GitHub 仓库与版本发布是对外操作；后续新需求未授权发布时�
 Argon2id + AES-256-GCM。稳定用户名派生用于独立终端识别同一凭据，随机数据密钥与 IV 分离；这不是后量子公钥协议。服务器运行并解锁时能处理账户明文。恢复材料需要单独保管。勿把日志、heapsnapshot、用户目录、真实 Token 或开发者 HOME 路径加入仓库。
 
 正式版本的账户和同步格式以后若要变更，应先设计版本契约、备份与显式升级方案；不恢复已移除的开发版迁移代码。
+
+## 1.0.0 桌面 TradingView 验证状态修复
+
+原生验证窗口在 Electron 主进程中，账户工作进程必须通过 `status` RPC 获取最新完成版本。不能在读取 cookies 前用本地缓存版本作门槛，否则初始版本一直为 0，官方验证完成后也不会登录。`tradingview-auth.mjs` 兼容同步/异步 `verificationVersion()`，查询前加忙锁，查询后复核尝试是否仍有效；窗口关闭时释放监听器。不要以频繁请求官方个人页代替本地状态查询。
+
+`tests/desktop-verification-lifecycle.test.mjs` 覆盖实际 IPC 客户端和窗口管理器的联动：验证前不查询 cookies/个人页、完成后可在 cookies 不轮换时认证一次、关闭窗口后清理。Windows 与 macOS 使用相同逻辑。
