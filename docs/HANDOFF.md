@@ -69,7 +69,7 @@ mobile native hosts → device, network, OAuth/TV, persistence, notifications, s
 
 ## 构建和发布
 
-[BUILD](BUILD.md) 列出根目录、desktop 和 mobile 的命令。所有平台必须来自同一源码版本。Vela bundle、移动 www、桌面 stage 是生成物，不应独立打补丁。升级依赖时检查补丁匹配和第三方许可。
+[BUILD](BUILD.md) 列出根目录、desktop 和 mobile 的命令。继续开发使用整合源码；当前 1.0.0 各附件修订时间不同，必须按 [RELEASE-SOURCES](RELEASE-SOURCES.md) 与源码包内 manifest 选择对应快照，不声称所有旧安装包都包含最新共享修改。Vela bundle、移动 www、桌面 stage 是生成物，不应独立打补丁。升级依赖时检查补丁匹配和第三方许可。
 
 Android release key 是发布者的独立私有文件，**不在仓库或分发目录**；后续更新必须沿用同一签名。获取密钥路径/凭据应由发布者在本机配置环境变量。iOS 未提供 Apple 分发证书，发布 IPA 标记 unsigned；macOS ad-hoc 未公证；Windows 无商业签名。不得把构建成功写成已经通过应用商店审核。
 
@@ -86,3 +86,13 @@ Argon2id + AES-256-GCM。稳定用户名派生用于独立终端识别同一凭�
 原生验证窗口在 Electron 主进程中，账户工作进程必须通过 `status` RPC 获取最新完成版本。不能在读取 cookies 前用本地缓存版本作门槛，否则初始版本一直为 0，官方验证完成后也不会登录。`tradingview-auth.mjs` 兼容同步/异步 `verificationVersion()`，查询前加忙锁，查询后复核尝试是否仍有效；窗口关闭时释放监听器。不要以频繁请求官方个人页代替本地状态查询。
 
 `tests/desktop-verification-lifecycle.test.mjs` 覆盖实际 IPC 客户端和窗口管理器的联动：验证前不查询 cookies/个人页、完成后可在 cookies 不轮换时认证一次、关闭窗口后清理。Windows 与 macOS 使用相同逻辑。
+
+## 2026-12-09 当前交接状态
+
+- 版本保持 1.0.0。Android 公开 HTTP 请求头已与桌面一致；TV 股票行情和 Yahoo 复权事件是不同请求，不因事件核验失败静默切换供价来源或复权口径。新增回归覆盖搜索后恢复、历史补载和前后复权。
+- iOS SideStore 修订仅将主 App 注册名称改为 Guanlan，保留中文本地化、Bundle ID 和用户数据关联。安装/续签风险及过期恢复见 [IOS-SIDESTORE](IOS-SIDESTORE.zh-CN.md)。不要把每天快捷指令已配置写成持续无人值守验收通过。
+- Web CDP 完成事件回归通过，没有桌面 RPC 缓存循环；云端已部署包含这些修复的整合运行代码。实际验证已有账户登录、真实 Binance K 线、Web 页面、根路径和 `/sync/` 同步状态接口。真实用户的 TV 二次验证仍需用户操作。
+- 发现并修复部署环境问题：服务用户默认 HOME 不可写/不存在时 Chromium crashpad 退出。systemd 模板新增独立 CacheDirectory 和 HOME，不使用 `--no-sandbox`；在同等加固限制下实际启动官方验证页并取得 480 像素截图，随后关闭浏览器。
+- 最新完整代码测试为 550 项，549 通过、0 失败、1 项公网综合测试跳过。后续部署模板/交接文档修改未改产品运行逻辑。
+- 更新云端只操作观澜服务，持久数据目录不变；切换前后的持久文件哈希一致。其他业务主进程及 Nginx 配置保持不变。服务器路径、回滚配置、私有备份位置在发布者本机的私有交接记录中，不写进公共仓库。
+- 保留当前 Git 工作树、正式分发归档和私有签名密钥。用户曾因过度清理丢失工作树；“整理/归档”不授权删除仓库、旧数据或他人业务。只清理明确的临时测试资源。

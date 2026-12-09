@@ -9,6 +9,9 @@ User=guanlan
 Group=guanlan
 WorkingDirectory=/opt/guanlan/current
 EnvironmentFile=/etc/guanlan/guanlan.env
+Environment=HOME=/var/cache/guanlan
+CacheDirectory=guanlan
+CacheDirectoryMode=0700
 ExecStart=/opt/guanlan/node/bin/node /opt/guanlan/current/server.mjs
 Restart=on-failure
 RestartSec=5

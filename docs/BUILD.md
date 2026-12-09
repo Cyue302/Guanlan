@@ -44,6 +44,8 @@ For a personal Linux server:
 
 Web TradingView verification requires a Chromium installation and `GUANLAN_TV_WEB_VERIFICATION=1`; set `TRADINGVIEW_BROWSER_PATH` to the executable. Install appropriate fonts. The browser is launched per verification flow and must be able to write within the application's data directory. Check the service memory limit for your machine; the example is a starting point.
 
+Chromium also needs a writable HOME for crash-report configuration. The systemd template uses `CacheDirectory=guanlan` and `HOME=/var/cache/guanlan`, with mode 0700. This avoids startup failure when the service user's default home is absent, without disabling Chromium's sandbox. Browser login profiles remain temporary and are removed after verification. Do not share these private cache/profile files in distribution archives.
+
 Remote ChatGPT authorization uses a one-time loopback listener. Establish the SSH forwarding command displayed in the application before opening the authorization link, then close it afterward. The server does not expose the callback listener publicly.
 
 Do not configure global TV/AI credentials for all users. Account workers filter shared credential environment variables. WebDAV/S3 settings are entered per account in the UI.
