@@ -1,4 +1,4 @@
-# 观澜 1.0.0 使用说明
+# 观澜 1.0.1 使用说明
 
 [English](MANUAL.en.md) · [主页](../README.md) · [构建与部署](BUILD.md)
 

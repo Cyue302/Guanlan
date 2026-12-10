@@ -1,6 +1,6 @@
 # iPhone / iPad 安装观澜：SideStore 签名与自动续签指南
 
-核对日期：2026-12-09。适用于观澜 / Guanlan 1.0.0 的设备 IPA，以及使用 Mac、iloader、SideStore 和 LocalDevVPN 的个人测试流程。系统和工具更新后，按钮位置、签名限制及登录修复方法可能改变，请结合文中的官方链接核对。
+核对日期：2026-12-09。适用于观澜 / Guanlan 1.0.1 的设备 IPA，以及使用 Mac、iloader、SideStore 和 LocalDevVPN 的个人测试流程。系统和工具更新后，按钮位置、签名限制及登录修复方法可能改变，请结合文中的官方链接核对。
 
 这是一条用自己 Apple 账户签名的安装路径，不需要购买 Apple Developer Program 会员，也不是免签或永久签名。免费账户的开发签名通常只有 7 天有效期，需要持续刷新；自动化只是代替手动刷新，不会取消有效期。[SideStore 官方 FAQ](https://docs.sidestore.io/docs/faq)
 
@@ -23,17 +23,17 @@
 
 ## 二、准备文件和设备
 
-1. 准备 Mac、可传输数据的 USB 线，以及设置了解锁密码的 iPhone / iPad。观澜 1.0.0 设备包声明最低 iOS / iPadOS 15.0；这不表示每一种系统版本都已真机验证。
+1. 准备 Mac、可传输数据的 USB 线，以及设置了解锁密码的 iPhone / iPad。观澜 1.0.1 设备包声明最低 iOS / iPadOS 15.0；这不表示每一种系统版本都已真机验证。
 2. 在 Mac 下载 [iloader 官方发行包](https://github.com/nab138/iloader/releases)，选择与 Mac 芯片匹配的版本；按官方安装方式打开，不要全局关闭 macOS 安全检查。
 3. 在每台 iPhone / iPad 从 [App Store 安装 LocalDevVPN](https://apps.apple.com/app/localdevvpn/id6755608044)。打开并允许添加 VPN 配置，按提示输入设备密码。
 4. 准备自己的 Apple 账户，确保能完成双重认证。Apple 签名账户与观澜内部账户是两套独立账户；不要求它们的用户名或密码相同。
 5. 连接可访问 Apple 服务的 Wi-Fi。按当前 SideStore 官方要求，不要把仅有蜂窝数据连接视为足够的续签环境。[官方准备步骤](https://docs.sidestore.io/docs/installation/prerequisites.html)
-6. 从 [Guanlan 1.0.0 Release](https://github.com/Felix-Theodore-Zeng/Guanlan/releases/tag/v1.0.0) 下载 `Guanlan-1.0.0-ios-unsigned.ipa` 和 `SHA256SUMS.txt`。不要下载 `ios-simulator.zip` 来安装到真机。
+6. 从 [Guanlan 1.0.1 Release](https://github.com/Felix-Theodore-Zeng/Guanlan/releases/tag/v1.0.1) 下载 `Guanlan-1.0.1-ios-unsigned.ipa` 和 `SHA256SUMS.txt`。不要下载 `ios-simulator.zip` 来安装到真机。
 
 在 Mac 终端中进入下载目录，执行以下命令，把结果与同一 Release 的校验文件中 IPA 那一行比较：
 
 ```sh
-shasum -a 256 Guanlan-1.0.0-ios-unsigned.ipa
+shasum -a 256 Guanlan-1.0.1-ios-unsigned.ipa
 ```
 
 2026-12-09 SideStore 注册名称修订包的 SHA-256 为：
@@ -63,7 +63,7 @@ bf2cd79645b2cd12b645fd69a68ee0b18897889527dff9a46a6ad443a3c23761
 ## 四、签名并安装观澜
 
 1. 保持 Wi-Fi 和 LocalDevVPN 已连接，SideStore 可以正常刷新。
-2. 在 SideStore → `My Apps` 点击左上角 `＋`，在文件选择器中找到 `Guanlan-1.0.0-ios-unsigned.ipa`。
+2. 在 SideStore → `My Apps` 点击左上角 `＋`，在文件选择器中找到 `Guanlan-1.0.1-ios-unsigned.ipa`。
 3. 等待签名、安装完成。SideStore 会使用当前 Apple 账户的开发证书和描述文件进行签名，不需要预先把 IPA 签好。
 4. 在主屏幕打开“观澜 / Guanlan”，确认看到账户创建或登录页面。首次安装没有预设账户；创建自己的观澜账户并保存恢复文件。
 5. 返回 SideStore，确认 SideStore 和观澜都列在 `My Apps` 中，均有有效的到期时间。再手动运行一次 `Refresh All Apps`，核对两项结果。

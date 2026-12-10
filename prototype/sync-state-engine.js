@@ -9,7 +9,7 @@ export function validateSyncState(state){
 }
 const unpack=r=>r?{id:r.id,kind:r.kind,scope:r.scope,value:r.value?JSON.parse(r.value):null,deleted:!!r.deleted,rev:Number(r.rev),deviceId:r.device,updatedAt:Number(r.updated)}:null;
 const unresolved=state=>state.tables.conflicts.filter(r=>!r.resolved).sort((a,b)=>a.created-b.created).map(r=>({id:r.id,entityId:r.entity,local:JSON.parse(r.local),remote:r.remote?JSON.parse(r.remote):null,deviceId:r.device,createdAt:r.created}));
-export function syncStateStatus(state){validateSyncState(state);return {ok:true,version:SYNC_VERSION,supportedKinds:['drawing','note','watchlist'],serverId:state.serverId,devices:structuredClone(state.tables.devices),conflicts:unresolved(state).length};}
+export function syncStateStatus(state){validateSyncState(state);return {ok:true,version:SYNC_VERSION,supportedKinds:['drawing','note','watchlist','indicators'],serverId:state.serverId,devices:structuredClone(state.tables.devices),conflicts:unresolved(state).length};}
 async function digest(value){return [...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(stableJSON(value))))].map(n=>n.toString(16).padStart(2,'0')).join('');}
 // The input is never mutated: a rejected operation rolls back the whole batch.
 export async function executeSyncState(original,method,input,{now=Date.now,uuid=()=>crypto.randomUUID()}={}){
@@ -36,14 +36,14 @@ export async function executeSyncState(original,method,input,{now=Date.now,uuid=
    receipts.set(op.opId,{op:op.opId,device:input.deviceId,result:JSON.stringify(answer),digest:hash});acknowledgements.push(answer);
   }
   const rows=[...entities.values()].filter(r=>r.rev>input.cursor).sort((a,b)=>a.rev-b.rev),hasMore=rows.length>500,changes=rows.slice(0,500).map(unpack),cursor=hasMore?changes.at(-1).rev:t.clock[0].seq;
-  result={ok:true,version:SYNC_VERSION,supportedKinds:['drawing','note','watchlist'],serverId:state.serverId,acknowledgements,changes,cursor,hasMore,conflicts:unresolved(state)};
+  result={ok:true,version:SYNC_VERSION,supportedKinds:['drawing','note','watchlist','indicators'],serverId:state.serverId,acknowledgements,changes,cursor,hasMore,conflicts:unresolved(state)};
  }else if(method==='resolve'){
   if(!['local','remote','both'].includes(input.choice)||typeof input.conflictId!=='string'||typeof input.deviceId!=='string')throw fail('冲突处理请求无效');
   const conflict=t.conflicts.find(c=>c.id===input.conflictId&&!c.resolved);if(!conflict)throw fail('冲突已处理，请刷新',409);
   const current=get(conflict.entity),local=JSON.parse(conflict.local);if((current?.rev||0)!==input.expectedRev)throw fail('服务器内容又有更新，请先同步后重新选择',409);let record=null;
   if(input.choice==='local')record=write(local,input.deviceId);
   if(input.choice==='both'){
-   if(local.kind==='watchlist')throw fail('自选列表冲突请选择本机或服务器版本');if(local.deleted)throw fail('删除操作不能另存副本，请选择保留服务器内容或确认删除');
+   if(local.kind==='watchlist'||local.kind==='indicators')throw fail('此类设置冲突请选择本机或服务器版本');if(local.deleted)throw fail('删除操作不能另存副本，请选择保留服务器内容或确认删除');
    const suffix=uuid(),value=structuredClone(local.value);value.id=suffix;if(local.kind==='note')value.title=`${value.title||'笔记'}（冲突副本）`;
    record=write({...local,id:local.kind==='note'?`note:${suffix}`:`drawing:${encodeURIComponent(local.scope)}:${suffix}`,value},input.deviceId);
   }

@@ -1,6 +1,9 @@
 // English UI catalog. User content is never translated.
 export default {
   "简体中文": "简体中文",
+  "此类设置冲突请选择本机或服务器版本": "For this type of setting, choose the local or server version",
+  "图表指标": "Chart indicators",
+  "同步图表指标（各设备同一品种共用指标及参数；面板高度和缩放仍各设备独立）": "Sync chart indicators (the same symbol shares indicators and parameters across devices; pane heights and zoom stay per device)",
   "请先加载价格口径已确认的行情，再创建或修改告警": "Load a quote with a verified price basis before creating or editing an alert.",
   "行情来源或品种标识缺失，未检查触发条件": "The quote has no provider or instrument identity; alert evaluation was skipped.",
   "修改告警必须使用原数据源和品种": "Edit the alert using its original provider and instrument.",

@@ -1,4 +1,4 @@
-# Guanlan 1.0.0 User Manual
+# Guanlan 1.0.1 User Manual
 
 [简体中文](MANUAL.zh-CN.md) · [Home](../README.en.md) · [Build and deploy](BUILD.md)
 

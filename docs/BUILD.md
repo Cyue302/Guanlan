@@ -1,8 +1,8 @@
 # Build and deploy / 构建与部署
 
-This repository is the Guanlan 1.0.0 source baseline. Release bundles contain code and public assets only. User accounts and provider credentials are created after installation.
+This repository is the Guanlan 1.0.1 source baseline. Release bundles contain code and public assets only. User accounts and provider credentials are created after installation.
 
-For the exact source of each revised 1.0.0 binary, use the [package-to-source mapping](RELEASE-SOURCES.md). The source release includes historical platform snapshots; the outer tree is the integrated source for further development and Web deployment.
+For the exact source of each revised 1.0.1 binary, use the [package-to-source mapping](RELEASE-SOURCES.md). The source release includes historical platform snapshots; the outer tree is the integrated source for further development and Web deployment.
 
 ## Requirements
 
@@ -83,7 +83,7 @@ The shared UI and local market/AI engines are bundled into native Capacitor appl
 
 Outputs:
 
-- `mobile/build/Guanlan-1.0.0-ios-unsigned.ipa`
+- `mobile/build/Guanlan-1.0.1-ios-unsigned.ipa`
 - `mobile/build/ios-simulator/Build/Products/Debug-iphonesimulator/App.app`
 
 Open `mobile/ios/App/App.xcodeproj` for signed builds. Select your team and provisioning, build/archive for a physical device, and export with Xcode. The repository does not contain an Apple distribution certificate or provisioning profile.
@@ -101,7 +101,7 @@ Then:
 
 ```sh
 npm --prefix mobile run android
-# mobile/build/Guanlan-1.0.0-android.apk
+# mobile/build/Guanlan-1.0.1-android.apk
 ```
 
 Back up the signing key separately; future Android updates must use the same key. Release mode is non-debuggable and disables WebView debugging. Debug builds are for development only and may require uninstalling a differently signed test build first.

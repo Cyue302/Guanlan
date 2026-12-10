@@ -2,9 +2,9 @@
 
 A personal multi-market charting, technical analysis and AI research application for macOS, Windows, iOS, Android and the Web. Mobile apps operate independently; a desktop backend is not required.
 
-[简体中文](README.md) · [User manual](docs/MANUAL.en.md) · [Download 1.0.0](https://github.com/Felix-Theodore-Zeng/Guanlan/releases/tag/v1.0.0) · [Build and deploy](docs/BUILD.md) · [iOS SideStore guide (中文)](docs/IOS-SIDESTORE.zh-CN.md)
+[简体中文](README.md) · [User manual](docs/MANUAL.en.md) · [Download 1.0.1](https://github.com/Felix-Theodore-Zeng/Guanlan/releases/tag/v1.0.1) · [Build and deploy](docs/BUILD.md) · [iOS SideStore guide (中文)](docs/IOS-SIDESTORE.zh-CN.md)
 
-The current 1.0.0 downloads include the desktop TradingView login fix, Android market-request fix and iOS SideStore registration-name correction. Platform packages were revised at different times; see [package-to-source mapping (中文)](docs/RELEASE-SOURCES.md) and the [validation record](docs/VALIDATION.md).
+1.0.1 adds cross-device chart-indicator sync (switchable under Settings > Sync) and rebuilds every package. Android is now signed with a new release key, so the old app must be uninstalled before upgrading. See the [changelog](CHANGELOG.md), [package-to-source mapping](docs/RELEASE-SOURCES.md) and [validation notes](docs/VALIDATION.md).
 
 ## Features
 

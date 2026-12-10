@@ -921,6 +921,35 @@ export class ChartSurface {
     this.options.onIndicatorsChange?.({ removed: inds.length, showMA: false });
     return inds.length;
   }
+  // Reconcile technical indicators with a list received from another device,
+  // reusing live handles so the chart, viewport and drawings are not rebuilt.
+  applySyncedIndicators(natives) {
+    if (this.destroyed || !this.initialReady || !Array.isArray(natives)) return false;
+    const previous = this.restoringState, remaining = [...this.getTechnicalIndicators()];
+    let maChanged;
+    this.restoringState = true;
+    try {
+      for (const spec of natives) {
+        const index = remaining.findIndex(h => h.nativeType === spec.type);
+        const handle = index < 0 ? this.chart.addNativeIndicator(spec.type, { inputs: spec.inputs }) : remaining.splice(index, 1)[0];
+        if (!handle) continue;
+        if (spec.inputs && Object.entries(spec.inputs).some(([key, value]) => JSON.stringify(handle.inputValues()[key]) !== JSON.stringify(value))) handle.setInputs?.(spec.inputs);
+        if (handle.visible === Boolean(spec.hidden)) handle.setVisible?.(!spec.hidden);
+        if (spec.type === 'sma' && !this.maHandle) { this.maHandle = handle; this.options.showMA = true; maChanged = true; }
+      }
+      for (const handle of remaining) {
+        if (handle === this.maHandle) { this.maInputs = handle.inputValues(); this.maHandle = null; this.options.showMA = false; maChanged = false; }
+        handle.remove?.();
+      }
+      const technical = this.getTechnicalIndicators();
+      this.hideIndicators = technical.length > 0 && technical.every(h => h.visible === false);
+    } finally { this.restoringState = previous; }
+    this.syncHideDrawingsButton();
+    this.renderTopbarFavorites();
+    this.scheduleStateChange();
+    if (maChanged !== undefined) this.options.onIndicatorsChange?.({ showMA: maChanged });
+    return true;
+  }
   openDtbPopover(kind, anchorEl, arrowBtn, buildMenu) {
     const existing = document.querySelector('.vela-tv-dtb-menu');
     const same = existing && existing.dataset.menuKind === kind && existing._anchor === anchorEl;

@@ -2,9 +2,9 @@
 
 个人多市场看盘、技术分析和 AI 投研工具。macOS、Windows、iOS、Android 和 Web 共用行情、图表、账户与同步逻辑；移动端能够独立运行。
 
-[English](README.en.md) · [完整使用说明](docs/MANUAL.zh-CN.md) · [下载 1.0.0](https://github.com/Felix-Theodore-Zeng/Guanlan/releases/tag/v1.0.0) · [构建说明](docs/BUILD.md) · [iOS 安装与自动续签](docs/IOS-SIDESTORE.zh-CN.md)
+[English](README.en.md) · [完整使用说明](docs/MANUAL.zh-CN.md) · [下载 1.0.1](https://github.com/Felix-Theodore-Zeng/Guanlan/releases/tag/v1.0.1) · [构建说明](docs/BUILD.md) · [iOS 安装与自动续签](docs/IOS-SIDESTORE.zh-CN.md)
 
-当前 1.0.0 下载包包含桌面 TradingView 登录状态修复、Android 行情请求修复及 iOS SideStore 注册名称修正。各端修订时间不同，精确构建关系见[发布包与源码对应关系](docs/RELEASE-SOURCES.md)，测试边界见[验证记录](docs/VALIDATION.md)。
+1.0.1 在 1.0.0 基础上新增图表指标跨设备同步（设置 > 同步中可关闭），并重建所有安装包；Android 改用新发布密钥签名，升级须先卸载旧版。详见 [更新日志](CHANGELOG.md)、[发布包与源码对应关系](docs/RELEASE-SOURCES.md) 和[验证记录](docs/VALIDATION.md)。
 
 ## 功能
 

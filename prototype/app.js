@@ -34,6 +34,7 @@ import { ThemeController, mountThemeSettings } from './theme.js';
 import { PersonalSync } from './personal-sync.js';
 import { drawingScope, drawingEntity, stableJSON } from './sync-protocol.js';
 import { mountSyncSettings } from './sync-settings.js';
+import { readIndicatorSync, onIndicatorSyncChange, syncableIndicators, indicatorFingerprint, indicatorEntity, mergeIndicatorLedger } from './indicator-sync.js';
 import { readWebSession, mountWebSession } from './web-session.js';
 
 let personalSync=null,appReady=false,applyingShared=false,pointerBusy=false,sharedPending=false;
@@ -194,7 +195,7 @@ async function saveWorkspace(){
     for(const snapshot of Object.values(device.nativeStates||{}))
       for(const chart of snapshot?.workspace?.charts||[])chart.drawings={version:1,drawings:[]};
     if(personalSync){
-      await flushWatchlistSave();await personalSync.flush();
+      await flushWatchlistSave();await flushIndicatorPublish();await personalSync.flush();
       await personalSync.store.write([{store:'meta',key:'deviceWorkspace',value:device}]);
       localStorage.removeItem(STORAGE_KEY);
     }else localStorage.setItem(STORAGE_KEY,JSON.stringify(device));
@@ -236,6 +237,57 @@ function applySyncedWatchlist(){
     const vis=orderedWatchTabKeys();if(!vis.includes(watchGroup))watchGroup=vis[0]||'all';
   }finally{applyingShared=prev;}
   return true;
+}
+// Per-symbol indicator sync (toggle: settings > sync). Only the indicator list is shared.
+const indicatorSyncSeen=new Map(),indicatorAppliedRev=new Map(),indicatorPublishQueue=new Map();let indicatorPublishTimer=null,offIndicatorSync=null;
+const indicatorKeyFromId=id=>{try{return decodeURIComponent(id.slice('indicators:'.length));}catch{return null;}};
+const ledgerNatives=instance=>syncableIndicators(instance.getNativeState().workspace?.charts?.[0]?.indicators);
+async function flushIndicatorPublish(){
+  if(!indicatorPublishQueue.size||!personalSync)return;clearTimeout(indicatorPublishTimer);indicatorPublishTimer=null;
+  const jobs=[...indicatorPublishQueue];indicatorPublishQueue.clear();
+  if(!readIndicatorSync())return;
+  await Promise.all(jobs.map(([key,natives])=>personalSync.set(indicatorEntity(key,natives))));
+}
+function queueIndicatorPublish(key,natives){
+  if(workspaceStopping||applyingShared||!personalSync||!readIndicatorSync())return;
+  indicatorSyncSeen.set(key,indicatorFingerprint(natives));indicatorPublishQueue.set(key,natives);
+  clearTimeout(indicatorPublishTimer);indicatorPublishTimer=setTimeout(()=>{void flushIndicatorPublish().then(()=>personalSync.sync()).catch(e=>toast(e.message));},500);
+}
+// Called with a chart's current ledger: publish real changes, never the untouched boot state.
+function noteLocalIndicators(key,ledger){
+  if(!personalSync||!readIndicatorSync()||applyingShared||workspaceStopping)return;
+  const natives=syncableIndicators(ledger),fp=indicatorFingerprint(natives),seen=indicatorSyncSeen.get(key);
+  if(fp===seen)return;
+  if(seen===undefined&&!natives.length&&!personalSync.entities.has(`indicators:${encodeURIComponent(key)}`)){indicatorSyncSeen.set(key,fp);return;}
+  queueIndicatorPublish(key,natives);
+}
+// Pull newer remote indicator lists into the per-device state; returns affected keys.
+function applySyncedIndicatorStates(){
+  if(!personalSync||!readIndicatorSync())return [];
+  const keys=[];state.indicatorStates ||= {};
+  for(const e of personalSync.entities.values()){
+    if(e.kind!=='indicators'||e.deleted||!Array.isArray(e.value?.natives)||indicatorAppliedRev.get(e.id)===e.rev)continue;
+    const key=indicatorKeyFromId(e.id);if(!key)continue;
+    indicatorAppliedRev.set(e.id,e.rev);
+    const fp=indicatorFingerprint(e.value.natives);indicatorSyncSeen.set(key,fp);
+    if(indicatorFingerprint(syncableIndicators(state.indicatorStates[key]))===fp)continue;
+    state.indicatorStates[key]=mergeIndicatorLedger(state.indicatorStates[key],e.value.natives);keys.push(key);
+  }
+  return keys;
+}
+function applyIndicatorKeys(keys){
+  for(const instance of chartInstances){
+    if(!instance||instance.destroyed||!instance.indicatorKey||!keys.includes(instance.indicatorKey))continue;
+    const natives=syncableIndicators(state.indicatorStates[instance.indicatorKey]);
+    if(indicatorFingerprint(ledgerNatives(instance))!==indicatorFingerprint(natives))instance.applySyncedIndicators(natives);
+  }
+}
+function reconcileIndicatorSync(){
+  if(!personalSync||!appReady)return;
+  if(!readIndicatorSync()){clearTimeout(indicatorPublishTimer);indicatorPublishTimer=null;indicatorPublishQueue.clear();return;}
+  indicatorAppliedRev.clear();const prev=applyingShared;applyingShared=true;
+  try{applyIndicatorKeys(applySyncedIndicatorStates());}finally{applyingShared=prev;}
+  for(const instance of chartInstances)if(instance?.indicatorKey&&instance.initialReady)noteLocalIndicators(instance.indicatorKey,instance.getNativeState().workspace?.charts?.[0]?.indicators);
 }
 function saveWatchOrder(group,ids){watchOrder[group]=ids;try{localStorage.setItem(WATCH_ORDER_KEY,JSON.stringify(watchOrder));}catch{}if(!applyingShared)scheduleSyncWatchlist();}
 function saveWatchGroupOrder(ids){watchGroupOrder=ids;try{localStorage.setItem(WATCH_GROUP_ORDER_KEY,JSON.stringify(ids));}catch{}if(!applyingShared)scheduleSyncWatchlist();}
@@ -1124,14 +1176,14 @@ function renderCharts(onlyIndex=null){
     // The synchronous drawing document is newer than a debounced snapshot.
     if(nativeState)nativeState.workspace.charts[0].drawings=state.drawings[key]?.version===1?state.drawings[key]:{version:1,drawings:[]};
     const hasSavedViewport=(Number.isFinite(nativeState?.viewport?.barSpacing)&&Number.isFinite(nativeState?.viewport?.rightOffset))||(Number.isFinite(nativeState?.visibleRange?.from)&&Number.isFinite(nativeState?.visibleRange?.to));
-    let lastIndicatorLedger=stableJSON(nativeState?.workspace?.charts?.[0]?.indicators);
+    let lastIndicatorLedger=stableJSON(nativeState?.workspace?.charts?.[0]?.indicators),instanceReady=false;
     const saveNative=(snapshot,{notify=true}={})=>{
       const changed=JSON.stringify(state.nativeStates[key])!==JSON.stringify(snapshot);
       state.nativeStates[key]=snapshot;
       const ledger=snapshot?.workspace?.charts?.[0]?.indicators;
       // An untouched sibling chart can hold an older ledger for the same
       // symbol. Flushing it during layout changes must not undo a user's edit.
-      if(ledger){const fingerprint=stableJSON(ledger);if(!state.indicatorStates[indicatorKey]||fingerprint!==lastIndicatorLedger)state.indicatorStates[indicatorKey]=structuredClone(ledger);lastIndicatorLedger=fingerprint;}
+      if(ledger){const fingerprint=stableJSON(ledger);if(!state.indicatorStates[indicatorKey]||fingerprint!==lastIndicatorLedger){state.indicatorStates[indicatorKey]=structuredClone(ledger);if(instanceReady)noteLocalIndicators(indicatorKey,ledger);}lastIndicatorLedger=fingerprint;}
       const drawingDocument=snapshot?.workspace?.charts?.[0]?.drawings;
       if(drawingDocument)state.drawings[key]=drawingDocument;
       if(changed&&notify)dirty();
@@ -1143,17 +1195,17 @@ function renderCharts(onlyIndex=null){
       onSettingsError:toast,
       onComparisonChange:()=>{if(workspaceName===state.workspace)updateComparisonStatus(index,c);},
       onViewportChange:()=>{if(workspaceName===state.workspace){maybeLoadHistory(index,instance,c);if(index===state.active)updateRangeControls(true);updateComparisonStatus(index,c);}},
-      onReady:()=>{lastIndicatorLedger=stableJSON(instance.getNativeState().workspace?.charts?.[0]?.indicators);instance.syncDocument=instance.getDrawings();instance.syncRevs=personalSync?.revisions(scope);installChartAlerts(instance,c);installRangeAI(instance,c);installTVPriceAxisAlert(instance,index);},
+      onReady:()=>{instanceReady=true;noteLocalIndicators(indicatorKey,instance.getNativeState().workspace?.charts?.[0]?.indicators);lastIndicatorLedger=stableJSON(instance.getNativeState().workspace?.charts?.[0]?.indicators);instance.syncDocument=instance.getDrawings();instance.syncRevs=personalSync?.revisions(scope);installChartAlerts(instance,c);installRangeAI(instance,c);installTVPriceAxisAlert(instance,index);},
       onFavoritesChange:favs=>chartInstances.forEach(other=>other?.syncFavoritesFromStorage?.(favs)),
       onHideDrawingsChange:(hidden,count)=>toast(count?(hidden?`已隐藏全部绘图 (${count})`:'已显示全部绘图'):(hidden?'已开启隐藏绘图（当前图表暂无绘图）':'已关闭隐藏绘图')),
       onLockDrawingsChange:(locked,count)=>toast(count?(locked?`已锁定全部绘图 (${count})`:'已解锁全部绘图'):(locked?'已开启锁定绘图（当前图表暂无绘图）':'已关闭锁定绘图')),
       onHideIndicatorsChange:(hidden,count)=>toast(count?(hidden?`已隐藏全部指标 (${count})`:'已显示全部指标'):'当前图表暂无可隐藏的指标'),
-      onIndicatorsChange:({showMA})=>{if(showMA===false&&c.showMA){c.showMA=false;updateControls();dirty();}},
+      onIndicatorsChange:({showMA})=>{if(showMA===false&&c.showMA){c.showMA=false;updateControls();dirty();}else if(showMA===true&&!c.showMA){c.showMA=true;updateControls();dirty();}},
       onRemoveObjectsChange:msg=>{if(msg)toast(msg);},
       onSelect:drawing=>{if(drawing?.type==='ainews')openNewsEvent(drawing.props?.event);else if(drawing?.type==='airange'&&!aiResearch?.busy){showResearchTab('ai');ensurePanel('ai');let context;try{context=rangeResearchContext({asset:assetById(c.assetId),timeframe:c.timeframe,bars:instance.options.bars,sourceData:instance.options.sourceData,anchors:drawing.anchors,drawingId:drawing.id,comparisons:instance.options.comparisons});context.drawingScope=instance.sharedScope;}catch{}try{if(drawing.props?.aiResearch)aiResearch?.showResult(drawing.props.aiResearch,context);else if(context)aiResearch?.prepareSelection(context);}catch(e){toast(e.message);}}}, onToolChange:name=>{if(workspaceName===state.workspace&&index===state.active){tool=name;$('#tool-hint').textContent=name==='cursor'?'滚轮缩放 · 拖动平移':(TOOL_CATALOG.find(t=>t.type===name)?.labelZh||name);}}
     });
     // A complete Vela state already owns drawings, native studies and viewport.
-    if(!nativeState)instance.setDrawings(state.drawings[key]||[]);instance.sharedScope=scope;instance.sharedKey=key;instance.syncDocument=instance.getDrawings();instance.syncRevs=personalSync?.revisions(scope);chartInstances[index]=instance;
+    if(!nativeState)instance.setDrawings(state.drawings[key]||[]);instance.sharedScope=scope;instance.sharedKey=key;instance.indicatorKey=indicatorKey;instance.syncDocument=instance.getDrawings();instance.syncRevs=personalSync?.revisions(scope);chartInstances[index]=instance;
     if(!hasSavedViewport)instance.setVisibleBars('all');
     $(`[data-chart-index="${index}"]`).addEventListener('pointerdown',event=>{if(event.target.closest('.chart-tv-overlay button,.chart-bottom-actions button'))return;selectChart(index);instance.historyGesture=true;},{capture:true});
     instance.container?.addEventListener('wheel',()=>{instance.historyGesture=true;},{capture:true,passive:true});
@@ -1706,7 +1758,7 @@ function applyShared(){
   if(!appReady)return;
   if(pointerBusy){sharedPending=true;return;}
   applyingShared=true;
-  try{const wlChanged=applySyncedWatchlist();for(const instance of chartInstances){if(!instance)continue;const document=personalSync.drawings(instance.sharedScope);if(stableJSON(instance.getDrawings())!==stableJSON(document)){instance.setDrawings(document);state.drawings[instance.sharedKey]=document;state.nativeStates[instance.sharedKey]=instance.getNativeState();}instance.syncDocument=instance.getDrawings();instance.syncRevs=personalSync.revisions(instance.sharedScope);}if(wlChanged){renderWatchTabs();renderWatchlist();renderWatchDetail();scheduleSyncLiveStream();}renderBottom();}
+  try{const wlChanged=applySyncedWatchlist();applyIndicatorKeys(applySyncedIndicatorStates());for(const instance of chartInstances){if(!instance)continue;const document=personalSync.drawings(instance.sharedScope);if(stableJSON(instance.getDrawings())!==stableJSON(document)){instance.setDrawings(document);state.drawings[instance.sharedKey]=document;state.nativeStates[instance.sharedKey]=instance.getNativeState();}instance.syncDocument=instance.getDrawings();instance.syncRevs=personalSync.revisions(instance.sharedScope);}if(wlChanged){renderWatchTabs();renderWatchlist();renderWatchDetail();scheduleSyncLiveStream();}renderBottom();}
   finally{applyingShared=false;sharedPending=false;}
 }
 async function saveSharedNote(note){await personalSync.putNote({...note,id:note.id||crypto.randomUUID(),updatedAt:Date.now()});applyShared();}
@@ -1725,7 +1777,7 @@ try{
   personalSync=await new PersonalSync({onChange:()=>applyShared(),onStatus:updateSyncStatus}).open();
   const previous=await personalSync.store.read('meta','deviceWorkspace');if(previous)state={...state,...previous};
   if(webSession.enabled&&!webSession.offline&&(!personalSync.meta.config||personalSync.meta.config.url===(globalThis.GuanlanMobile?.localURL||location.origin)))await personalSync.connect({url:globalThis.GuanlanMobile?.localURL||location.origin,session:true,deviceName:personalSync.meta.deviceName});
-  applySyncedWatchlist();
+  applySyncedWatchlist();applySyncedIndicatorStates();offIndicatorSync=onIndicatorSyncChange(reconcileIndicatorSync);
   if(personalSync.meta.config&&!personalSync.entities.get('watchlist:state'))scheduleSyncWatchlist();
   state.notes=personalSync.list('note').sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
   await restoreMarketCache(personalSync.store);
@@ -1743,7 +1795,7 @@ updateNativeToolbar();$('#save-status').textContent=saved?'已恢复此设备工
 
 appReady=true;window.dispatchEvent(new CustomEvent('guanlan-ready',{detail:{charts:chartInstances.filter(Boolean).length,notes:state.notes.length}}));updateSyncStatus(personalSync.status());personalSync.start();if(personalSync.meta.config)void pollAlerts();registerTVAlertActions();initMobileAppUI();
 mountWebSession({session:webSession,save:()=>persist(true),client:personalSync,notify:toast,
-  stop:async()=>{workspaceStopping=true;++watchRefreshGen;++prefetchGeneration;++alertPollSequence;
+  stop:async()=>{workspaceStopping=true;offIndicatorSync?.();offIndicatorSync=null;clearTimeout(indicatorPublishTimer);++watchRefreshGen;++prefetchGeneration;++alertPollSequence;
     clearInterval(cryptoPollTimer);clearInterval(marketPollTimer);clearTimeout(cadenceTimer);clearTimeout(watchInitialTimer);
     clearTimeout(liveStreamSyncTimer);clearTimeout(tickFlushTimer);clearTimeout(prefetchTimer);clearTimeout(autoSaveTimer);clearTimeout(watchResortTimer);
     for(const timer of rolloverTimers.values())clearTimeout(timer);rolloverTimers.clear();pendingTickIds.clear();pendingTickDirs.clear();closeLiveStream();

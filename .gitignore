@@ -25,3 +25,6 @@ Guanlan.html
 *.keystore
 *.p12
 *.mobileprovision
+
+# Private signing material (never publish)
+private-signing/
